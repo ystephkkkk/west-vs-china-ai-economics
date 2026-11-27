@@ -168,7 +168,7 @@ html.night{filter:invert(.9) hue-rotate(180deg);background:#fff}
  <h1 class="reveal" style="animation-delay:.08s"><span class="a">West</span><em>vs</em><span class="b">China</span></h1>
  <div class="rule reveal" style="animation-delay:.14s"></div>
  <p class="sub reveal" style="animation-delay:.2s" id="hero"><span id="hx_tok">&mdash;</span> &mdash; but tokens aren't dollars. <span id="hx_val"></span> Weekly (Mon–Sun, labeled by week-ending date), <span id="hx_span">&mdash;</span>.</p>
- <p class="src reveal" style="animation-delay:.24s">SOURCE OpenRouter public rankings + model catalog list prices · updated 2026-11-27 · weekly Mon–Sun buckets labeled by ending date · value = token volume × estimated $/token (free tier = $0)</p>
+ <p class="src reveal" style="animation-delay:.24s">SOURCE OpenRouter public rankings + model catalog list prices · updated 2026-11-28 · weekly Mon–Sun buckets labeled by ending date · value = token volume × estimated $/token (free tier = $0)</p>
 
  <div class="cards" id="cards"></div>
 
@@ -10963,13 +10963,6 @@ __chartsReady( function(){
  #infra table.dans td b.v{display:block;font-family:var(--mono);font-size:16px;color:var(--ink);margin:2px 0}
  #infra table.dans td small{display:block;color:#555b66;font-size:12px;margin-top:3px}
  #infra table.dans td.est{background:repeating-linear-gradient(135deg,rgba(24,26,31,.1) 0 1px,transparent 1px 7px);padding-left:10px;border-left:1px dashed #9aa0ab}
- #infra .dvls{margin:10px 2px 4px;max-width:112ch}
- #infra .dvl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:1px 14px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:#2a2f38}
- #infra .dvl:first-child{border-top:0}
- #infra .dvl .dch{grid-row:1 / span 3;font-weight:700;font-size:15px;color:var(--ink)}
- #infra .dvl .dch small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--dim);margin-top:2px}
- #infra .dvl b{color:var(--ink)}
- @media(max-width:520px){#infra .dvl{grid-template-columns:minmax(0,1fr)} #infra .dvl .dch{grid-row:auto}}
  #infra table.dtb thead th.cg{text-align:center}
  #infra .ixkey i.dot.dia{width:8px;height:8px;border:1.5px dashed #181a1f;border-radius:0;background:#fff;box-shadow:none;transform:rotate(45deg)}
  #infra .ixkey i.tri{width:0;height:0;border:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #181a1f;border-radius:0}
@@ -11155,17 +11148,11 @@ __chartsReady( function(){
    <label class="grp rng"><b>Utilisation</b><input type="range" id="ix_d_ut" aria-label="Utilisation"><output id="ix_d_utv"></output></label>
   </div>
   <p class="tcap" id="ix_d_cn"></p>
-  <div class="dvls" id="ix_d_hl"></div>
   <div class="dtw" id="ix_d_ans"></div>
   <div class="subhd">Revenue per GPU-hour against rent, by model
     <small id="ix_d_psub"></small></div>
   <div class="ixkey" id="ix_d_key"></div>
   <div id="ix_d" class="chart"></div>
-  <div class="subhd">How firm the frontier&rsquo;s slow end is <span class="gtag">our estimate</span>
-    <small id="ix_d_rsub"></small></div>
-  <div class="ixkey" id="ix_d_rkey"></div>
-  <div id="ix_d_rob" class="chart"></div>
-  <p class="lead" id="ix_d_rn"></p>
   <details class="aadef ixnotes"><summary>Notes</summary><div class="note">
    <p class="tcap" id="ix_d_nd"></p>
    <p class="why" id="ix_d_what"></p>
@@ -11177,7 +11164,7 @@ __chartsReady( function(){
    <p class="lead" id="ix_d_cav"></p>
   </div></details>
   <details class="aadef"><summary>Gross margin by model and rent index</summary><p class="tcap" id="ix_d_tsub"></p><div class="dtw" id="ix_d_tbl"></div></details>
-  <details class="aadef"><summary>Robustness table: the frontier&rsquo;s slow end under each setting</summary><div class="dtw" id="ix_d_rtb"></div></details>
+  <details class="aadef"><summary>How firm the frontier&rsquo;s slow end is: each setting, our estimate</summary><p class="tcap" id="ix_d_rsub"></p><p class="lead" id="ix_d_rn"></p><div class="dtw" id="ix_d_rtb"></div></details>
   <details class="aadef"><summary>Model facts: score, size, prices, runs</summary><div class="dled" id="ix_d_facts"></div></details>
   <details class="aadef"><summary>Sources and assumptions</summary><div class="dled" id="ix_d_led"></div></details>
  </div>
@@ -13614,23 +13601,6 @@ __chartsReady( function(){
    });
    el.innerHTML=h+'</tbody></table>';
   }
-  function renderHL(){
-   var t=[];
-   DCH.forEach(function(c){
-    var ch=c.chip, F=fstat(ch), A=openStats(ch,'cn_open',true), W=openStats(ch,'west_open',false), p=[];
-    if(F.L.length) p.push('<b>Western frontier, our estimate:</b> lines with '+pc(F.mid)+' of frontier list dollars earn the rent (middle of '+F.L[0].N+' settings; '+pc(F.low)+' at the lowest setting).');
-    else p.push('<b>Western frontier:</b> no estimate, no proxy run.');
-    if(A.length){var X=allX(A); p.push('<b>Chinese open, measured:</b> '+xr(minOf(X),maxOf(X))+' the rent.');}
-    else p.push('<b>Chinese open:</b> no measured rule model.');
-    if(W.length){var Y=allX(W), wout=W.filter(function(s){return !s.m.in_rule;});
-     p.push(W.every(function(s){return s.m.too_new;})
-      ? '<b>Western open:</b> '+(W.length>1?W.length+' models':'one model')+', too new to judge.'
-      : '<b>Western open, measured:</b> '+xr(minOf(Y),maxOf(Y))+' the rent'+(wout.length===W.length?' ('+listJoin(W.map(function(s){return esc(s.m.label);}))+', outside the open rule)':'')+'.');}
-    else p.push('<b>Western open:</b> no agentic run.');
-    t.push('<div class="dvl"><span class="dch">'+esc(ch)+'<small>rent '+rentTxt(ch)+', '+pc(st.ut)+' use</small></span>'+p.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>');
-   });
-   put('ix_d_hl',t.join(''));
-  }
   function renderLOO(){
    var o=[];
    DCH.forEach(function(c){
@@ -13888,30 +13858,6 @@ __chartsReady( function(){
 
   var RCH=(DCH.filter(function(c){return bandRows(c.chip).length;})[0]||{}).chip||null;
   var RROWS=RCH?bandRows(RCH):[];
-  var elR=document.getElementById('ix_d_rob'), chR=null;
-  if(elR&&RROWS.length){elR.style.height=(RROWS.length*40+56)+'px'; chR=mk('ix_d_rob');}
-  else if(elR){elR.style.display='none';}
-  var RLO=1, RHI=1;
-  RROWS.forEach(function(r){robOf(r.m,RCH,1).forEach(function(q){RLO=Math.min(RLO,q.x*UT_MIN/100); RHI=Math.max(RHI,q.x*UT_MAX/100);});});
-  RLO=Math.pow(10,Math.floor(Math.log10(Math.min(RLO,0.9)))); RHI=Math.pow(10,Math.ceil(Math.log10(Math.max(RHI,1.1))));
-  function renderR(){
-   if(!chR) return;
-   var nar=narrowOf(chR), LW=nar?104:170, pts=[], defs=[];
-   RROWS.forEach(function(r,i){robOf(r.m,RCH).forEach(function(q){(q.s.def?defs:pts).push({v:[q.x,i],q:q,m:r.m});});});
-   function tp(d){return '<b>'+esc(d.m.label)+'</b> on the '+esc(RCH)+' <span style="'+DIMS+'">our estimate</span><div style="margin-top:4px">'+setTxt(d.q.s)+', '+pc(st.ut)+' use: slow end <b>'+x2(d.q.x)+'</b> the rent ('+lbl(d.q.p)+' throughput)</div>';}
-   chR.setOption({grid:{left:LW,right:nar?10:18,top:6,bottom:42},tooltip:tip({trigger:'item'}),
-    xAxis:{type:'log',logBase:10,min:RLO,max:RHI,axisLabel:axL({formatter:function(v){return 'x'+v;}},nar),splitLine:{lineStyle:{color:GRID}},
-     minorTick:{show:true,splitNumber:9},minorSplitLine:{show:true,lineStyle:{color:'#f5f1e8'}},
-     name:nar?'Slow end, times the rent (log)':'Slow end of our estimate, times the rent (log scale)',nameLocation:'middle',nameGap:26,nameTextStyle:{color:DIM,fontFamily:MONO,fontSize:nar?10.5:11}},
-    yAxis:{type:'category',inverse:true,data:RROWS.map(function(r,i){return String(i);}),axisLine:{show:false},axisTick:{show:false},
-     axisLabel:{interval:0,align:'left',margin:LW-4,formatter:function(v){var l=lineOf(RROWS[+v].m,RCH); return '{n|'+l.m.label+'}\n{v|middle '+x2(l.mid)+' '+DOT+' '+l.n+' of '+l.N+' earn it}';},
-      rich:{n:{fontFamily:SANS,fontSize:nar?11:11.5,color:INK,fontWeight:600,fontStyle:'italic',lineHeight:15},v:{fontFamily:MONO,fontSize:nar?10.5:10,color:'#6a7180',lineHeight:13}}}},
-    series:[{type:'scatter',name:'settings',z:3,symbolSize:nar?6:8,itemStyle:{color:'rgba(106,113,128,.5)',borderColor:'#fff',borderWidth:1},data:pts.map(function(d){return d.v;}),
-      tooltip:{formatter:function(p){return tp(pts[p.dataIndex]);}},
-      markLine:{silent:true,symbol:'none',animation:false,lineStyle:{color:INK,width:1.2,type:'solid'},label:{show:!nar,formatter:'pays the rent',position:'insideEndTop',color:INK,fontFamily:MONO,fontSize:10},data:[{xAxis:1}]}},
-     {type:'scatter',name:'chart setting',z:5,symbol:'diamond',symbolSize:nar?9:12,itemStyle:{color:'#fff',borderColor:INK,borderWidth:1.6,borderType:'dashed'},data:defs.map(function(d){return d.v;}),
-      tooltip:{formatter:function(p){return tp(defs[p.dataIndex]);}}}]},true);
-  }
   function renderRT(){
    var el=document.getElementById('ix_d_rtb'); if(!el||!RCH) return;
    var r0=rents(RCH)[0], r1=rents(RCH)[1]||null, P0=slowProxy(RCH);
@@ -13939,13 +13885,10 @@ __chartsReady( function(){
    var ix=RROWS.map(function(r){return x(r.m,{m:IXD.percentile||'p90',mode:'theo'},r1||r0);}).filter(function(q){return q;}).map(function(q){return q.v;});
    put('ix_d_rn','<b>Read:</b> on the '+esc(RCH)+' at '+pc(st.ut)+' use the slow end earns the rent in '+t.join('; ')+'.'+(ix.length?' At InferenceX&rsquo;s own defaults ('+esc(IXD.percentile||'p90')+' speed, infinite-cache hits)'+(r1?' and '+esc(r1.p)+' rent':'')+' it runs '+xr(minOf(ix),maxOf(ix),x2)+'.':''));
   }
-  if(RCH){
-   put('ix_d_rkey','<span><i class="dot dia"></i>the chart&rsquo;s setting</span><span><i class="dot set"></i>another setting</span>');
-  }
   function renderRsub(){
    if(!RCH) return;
    var F=fstat(RCH);
-   put('ix_d_rsub','The slow end of each frontier line on the '+esc(RCH)+', in times the rent, under '+setsOf(RCH).length+' settings: median or p90 speed per user, measured or infinite-cache hits, '+listOr(rents(RCH).map(function(r){return esc(r.p);}))+' rent. '+(F.top?'The chart&rsquo;s setting (diamonds, one per rent index) is the most favourable of them on each rent index for every line; the verdicts above use the middle.':'Diamonds: the chart&rsquo;s setting; the verdicts above use the middle.')+' InferenceX&rsquo;s own estimator defaults to '+esc(IXD.percentile||'')+' speed and infinite-cache hits.');
+   put('ix_d_rsub','The slow end of each frontier line on the '+esc(RCH)+', in times the rent, under '+setsOf(RCH).length+' settings: median or p90 speed per user, measured or infinite-cache hits, '+listOr(rents(RCH).map(function(r){return esc(r.p);}))+' rent. '+(F.top?'The chart&rsquo;s setting is the most favourable of them on each rent index for every line; the table above uses the middle.':'The table above uses the middle.')+' InferenceX&rsquo;s own estimator defaults to '+esc(IXD.percentile||'')+' speed and infinite-cache hits.');
   }
 
   function facts(){
@@ -14049,7 +13992,7 @@ __chartsReady( function(){
   function hits0(){var v=[]; DCH.forEach(function(c){bandStats(c.chip).forEach(function(s){v.push(hitOf(s.b.lo.c,'actual'));});}); return v;}
   put('ix_dsrc','; serving results pulled '+listJoin((PL.bench||[]).map(dmy))+', host prices '+listJoin((PL.price||[]).map(dmy))+', token volumes for the month to '+dmy(CAP.end)+', end-to-end output speeds from a sweep of '+dmy(PL.aa_speed||RA));
 
-  function renderAll(){renderHL(); renderAns(); renderD(); renderPsub(); renderLOO(); renderT(); renderR(); renderRT(); renderRsub(); renderCav(); facts(); ledger();}
+  function renderAll(){renderAns(); renderD(); renderPsub(); renderLOO(); renderT(); renderRT(); renderRsub(); renderCav(); facts(); ledger();}
   (function(){
    var el=document.getElementById('ix_d_ut'), o=document.getElementById('ix_d_utv'); if(!el) return;
    el.min=UT_MIN; el.max=UT_MAX; el.step=DSTEP; el.value=UT0;
@@ -14059,12 +14002,11 @@ __chartsReady( function(){
   })();
   renderAll();
   if(chD) watch(chD,renderD);
-  if(chR) watch(chR,renderR);
  })();
 
  (function(){
   var IDS=['ix_a_n2','ix_a_n1','ix_a_n6','ix_a_gsub','ix_a_tssub','ix_a2_n1','ix_a2i_n1','ix_a2i_sub','ix_a3_pn','ix_a3_gsub','ix_a3_psub','ix_a3_hsub',
-   'ix_b_n1','ix_c_n1','ix_d_psub','ix_d_rsub','ix_d_rn'];
+   'ix_b_n1','ix_c_n1','ix_d_psub'];
   var items=[];
   IDS.forEach(function(id){
    var el=document.getElementById(id); if(!el) return;
