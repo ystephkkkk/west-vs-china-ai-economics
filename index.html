@@ -254,6 +254,187 @@ html.night{filter:invert(.9) hue-rotate(180deg);background:#fff}
   <p class="note" id="leadnote" style="margin-top:0"></p><p class="note" id="dbx_main" style="margin-top:6px"><b>Cross-check from a different venue</b>, enterprise traffic (<a href="https://developers.databricks.com/ai-index" target="_blank" rel="noopener">Databricks AI Index</a>, 10,000+ companies, week of <span data-dbx="week">2 Nov</span> on Databricks' own week labels): open-weight models are <span data-dbx="ow_latest">31%</span> of Databricks-hosted tokens (<span data-dbx="ow_first">7%</span> on <span data-dbx="first">20 Jul</span>, <span data-dbx="ow_band">29% to 33%</span> since <span data-dbx="since">14 Sep</span>). Closed models, all gateway traffic: Anthropic has <span data-dbx="a_tok">62%</span> of tokens and <span data-dbx="a_spend">70%</span> of spend at list prices; OpenAI <span data-dbx="o_tok">37%</span> of tokens and <span data-dbx="o_spend">27%</span> of spend.</p>
  </div>
 
+ 
+<style>
+ #video{margin-top:18px}
+ #video .vdlead{font-size:14px;line-height:1.55;color:var(--ink);margin:2px 0 8px;max-width:96ch}
+ #video .vdlead b{font-weight:600}
+ #video .seg{align-self:flex-start}
+ #video .note b{color:var(--ink)}
+ #video .vdnote{font-size:12px;line-height:1.6;color:#555b66;margin:8px 0 0;max-width:96ch}
+ #video details.vddet{margin-top:8px;padding:8px 12px}
+ #video details.vddet>summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--dim)}
+ #video .vdsrc{margin:10px 0 6px}
+ #video .chart{height:380px}
+</style>
+<div class="panel reveal" id="video" style="animation-delay:.57s">
+ <div class="phead">
+  <div class="ptitle">Video: China's share<small id="vd_sub"></small></div>
+  <div class="ctrls"><div class="seg" id="vd_seg"><button data-m="req" class="active">Requests</button><button data-m="hrs">Hours</button><button data-m="usd">Est. dollars</button></div></div>
+ </div>
+ <p class="vdlead" id="vd_lead"></p>
+ <div id="vd_c" class="chart"></div>
+ <p class="vdnote" id="vd_cov"></p>
+ <p class="vdnote" id="vd_early"></p>
+ <details class="vddet"><summary>How the three views are built</summary><p class="note" id="vd_how"></p></details>
+ <p class="src vdsrc">SOURCE OpenRouter video rankings (openrouter.ai/rankings/video), weekly; requests and hours as published; country of each model maker and dollar estimate are ours.</p>
+</div>
+<script>
+__chartsReady(function(){        /* echarts is inlined at the END of <body> */
+ if(typeof echarts==='undefined') return;
+ (function(){
+  const __VD = {"cov":[null,null,null,0.9847,0.9046,0.8907,0.8539,0.8664,0.8439,0.8468,0.8869,0.9469,0.9508,0.9218,0.9014,0.9096,0.9171,0.8055,0.8835,0.8127,0.6817,0.8078,0.7036,0.7172,0.7302,0.7196,0.7022,0.7212,0.732,0.7561,0.79,0.7417,0.7268,0.712,0.7206,0.7483],"hrs":{"China":[null,null,null,11.351,46.275,48.116,65.09,87.855,79.852,92.581,117.138,65.394,145.294,78.926,79.896,80.249,97.697,116.229,121.874,145.691,194.155,232.119,234.512,279.38,281.184,243.115,329.197,311.987,348.024,368.187,572.023,385.156,407.379,377.654,373.136,226.98],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.329,0.698,1.435,0.488,0.164,0.0,0.0,0.0,0.0,15.796,23.212,21.871,21.628,15.959],"West":[null,null,null,1.237,5.908,11.58,32.41,40.246,33.935,35.453,105.806,319.434,308.03,240.736,156.392,145.617,153.216,132.054,171.594,184.077,141.863,96.649,112.909,108.825,133.245,130.296,129.884,240.961,329.722,378.596,362.956,403.667,429.048,454.166,535.178,340.404]},"makers":{"China":["alibaba","bytedance","kwaivgi","minimax"],"Unknown":["tbc"],"West":["black-forest-labs","google","heygen","openai","runway","x-ai"]},"min_req":10000,"oth_hrs":[null,null,null,0.0,0.0188,0.0649,0.0389,0.0439,0.0476,0.0522,0.0457,0.0177,0.0183,0.0388,0.0475,0.0433,0.052,0.1055,0.0902,0.1312,0.2069,0.1922,0.241,0.2395,0.2698,0.2804,0.2978,0.2788,0.268,0.2439,0.21,0.2583,0.2732,0.288,0.2794,0.2517],"oth_req":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,1724,1345,1272,3414,1201],"partial":["2026-11-23"],"partial_frac":0.6,"price_asof":"2026-11-27","pulled":"2026-11-27","req":{"China":[480,837,2493,13997,21064,22030,34434,47998,34798,50713,53594,34632,60526,39954,41027,42785,52517,58721,57589,68884,88759,102190,104194,122531,119954,108633,144341,149173,164520,167943,228349,189631,199735,187919,179329,108835],"Unknown":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,9175,13816,12897,11919,8700],"West":[391,472,1770,1890,3332,6636,24758,30040,22661,21846,56585,169515,166563,130088,88106,85921,91004,78797,101379,105915,84462,54022,66897,63135,74784,72196,77794,126544,171735,199318,188553,209744,227431,234543,277042,176395]},"total_req":[871,1309,4263,15887,24396,28666,59192,78038,57459,72559,110179,204147,227089,170042,129133,128706,143521,137518,158968,174799,173221,156212,171243,186002,195419,181069,222220,275717,336255,367261,416902,408550,440982,435359,468290,293930],"unmapped":[],"unpriced":[],"usd":{"China":[null,null,null,2507.41,9205.69,8985.01,11412.39,15956.51,14338.19,17620.99,21699.2,10599.93,29273.69,12477.96,12942.83,13931.16,18912.2,18662.34,19811.6,21666.97,28880.66,39700.89,34996.68,43262.54,45247.19,38735.64,59302.55,51088.51,58475.08,58428.96,77900.79,59262.76,62333.33,60048.14,50398.48,31509.83],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"West":[null,null,null,1504.8,4497.17,6567.01,6523.92,11618.37,6784.16,6631.25,73449.67,234585.22,172336.03,149658.95,96709.39,81199.84,82750.81,61331.04,76119.25,75443.49,49516.36,19467.23,18729.29,17271.77,21509.12,24258.59,17521.09,25789.5,33434.43,39374.32,36085.07,43391.07,48212.27,45842.63,55669.59,36714.14]},"weeks":["2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23"]};
+  var panel=document.getElementById('video');
+  if(!__VD||!__VD.weeks||!__VD.weeks.length){ if(panel) panel.style.display='none'; return; }
+  var MONO="'IBM Plex Mono',Menlo,Consolas,monospace", SANS="'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  var COL={West:'#1f63d6',China:'#d83a2c',Unknown:'#a7adb6'};
+  var ORDER=['West','China','Unknown'];
+  var NAME={West:'West',China:'China',Unknown:'Unknown'};
+  var MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var W=__VD.weeks, N=W.length, PART={}; __VD.partial.forEach(function(w){PART[w]=1;});
+  var comp=[]; W.forEach(function(w,i){ if(!PART[w]) comp.push(i); });
+  var last=comp.length? comp[comp.length-1] : N-1;
+  var set=function(id,t){var e=document.getElementById(id); if(e) e.textContent=t;};
+  var setH=function(id,t){var e=document.getElementById(id); if(e) e.innerHTML=t;};
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+  function endMs(w){var p=w.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]+6);}
+  function dmy(ms,yr){var d=new Date(ms); return d.getUTCDate()+' '+MONS[d.getUTCMonth()]+(yr?' '+d.getUTCFullYear():'');}
+  function dmyIso(s){var p=s.split('-'); return (+p[2])+' '+MONS[+p[1]-1]+' '+p[0];}
+  var wk=function(i){return dmy(endMs(W[i]));};
+  var fmtN=function(n){return Math.round(n).toLocaleString('en-US');};
+  var pct=function(v,d){return v==null?'n/a':v.toFixed(d==null?1:d)+'%';};
+  var P=function(v){return Math.round(v)+'%';};
+
+  function total(m,i){
+   var s=0, any=false; ['China','West','Unknown'].forEach(function(b){var v=__VD[m][b][i]; if(v!=null){s+=v; any=true;}});
+   return any? s : null;
+  }
+  function share(m,b,i){var t=total(m,i); if(t==null||t<=0) return null; return 100*__VD[m][b][i]/t;}
+  var BASIS={req:'requests',hrs:'hours',usd:'estimated dollars'};
+
+  function peakOf(m){
+   var best=null;
+   comp.forEach(function(i){
+    if(__VD.total_req[i]<__VD.min_req) return;
+    var s=share(m,'China',i); if(s==null) return;
+    if(best==null||s>best.v) best={i:i,v:s};
+   });
+   return best;
+  }
+  function firstOf(m,minReq){
+   for(var k=0;k<comp.length;k++){var i=comp[k]; if(minReq&&__VD.total_req[i]<__VD.min_req) continue; var s=share(m,'China',i); if(s!=null) return {i:i,v:s};}
+   return null;
+  }
+  (function(){
+   var r=share('req','China',last), h=share('hrs','China',last), oh=__VD.oth_hrs[last];
+   var lead='In the latest complete week (ending <b>'+wk(last)+'</b>) China had <b>'+pct(r)+'</b> of video requests'+
+     (h==null?'':' and about <b>'+pct(h)+'</b> of video hours (our arithmetic'+(oh==null?'':': '+P(100*oh)+' of the hours sit outside the top list and are split by request share')+')')+'.';
+   var f=firstOf('req',false), pk=peakOf('req'), parts=[];
+   if(f&&f.i!==last) parts.push('Its request share was '+pct(f.v)+' in the first week (ending '+wk(f.i)+', '+fmtN(__VD.total_req[f.i])+' requests)');
+   if(pk){
+    var dpp=r-pk.v;
+    parts.push((parts.length?'peaked at ':'Its request share peaked at ')+pct(pk.v)+' in the week ending '+wk(pk.i)+
+            (pk.i===last?'':', and is '+Math.abs(dpp).toFixed(1)+' points '+(dpp<0?'below':'above')+' that peak'));
+   }
+   if(parts.length) lead+=' '+parts.join(', ')+'.';
+   var fh=firstOf('hrs',false), ph=peakOf('hrs');
+   if(h!=null&&fh&&ph&&fh.i!==last){
+    lead+= fh.i===ph.i
+      ? ' Our estimate of its share of hours peaked at '+pct(ph.v)+' in its first week with hours (ending '+wk(fh.i)+').'
+      : ' Our estimate of its share of hours was '+pct(fh.v)+' in the first week with hours (ending '+wk(fh.i)+') and peaked at '+pct(ph.v)+' in the week ending '+wk(ph.i)+'.';
+   }
+   setH('vd_lead',lead);
+   set('vd_sub','Weekly share of AI video generation on OpenRouter by where the model maker is based: West (blue), China (red), unknown (grey: makers we could not place, and the Others bucket OpenRouter publishes). Weeks end on Sunday.');
+  })();
+
+  var mode='req';
+  function notes(){
+   var t='';
+   if(mode==='hrs'){
+    t='Hours of the models outside each week\'s top list are placed across the three groups in proportion to each maker\'s requests outside its own top models (our arithmetic).';
+   } else if(mode==='usd'){
+    var c=__VD.cov[last];
+    t='Our estimate: hours \u00d7 3,600 \u00d7 each model\'s listed starting price per second, as of '+dmyIso(__VD.price_asof)+' and applied to every week. Actual spend depends on the settings used and is generally higher. The gap is uneven: a model that lists several settings is valued at its starting figure only, and models with no listed price are left out, so the West and China shares could each move by several points; we have not bounded it.'+
+      (c==null?'':' Priced models cover '+P(100*c)+' of the hours in the latest complete week; models without a listed price and models outside the top list are left out, so the shares are of priced hours only.');
+    if(__VD.unpriced&&__VD.unpriced.length) t+=' No listed price in recent weeks: '+__VD.unpriced.slice(0,6).map(esc).join(', ')+'.';
+   } else {
+    var oq=__VD.oth_req[last];
+    t='Requests are as OpenRouter publishes them: the top nine makers and an Others bucket'+(oq==null?'':' ('+fmtN(oq)+' requests in the latest complete week)')+', which we file under Unknown. The country of each maker is our reading.';
+   }
+   set('vd_cov',t);
+   set('vd_early','Early weeks (Mar-Apr 2026) have very few requests, so shares swing; peaks count only weeks with at least '+fmtN(__VD.min_req)+' requests in them. The latest week can still be revised'+(__VD.partial.length?'; dashed lines mark a week that has not ended or is far below the week before.':'.'));
+  }
+  (function(){
+   var mk=__VD.makers, f=function(b){return mk[b].length? mk[b].join(', ') : 'none';};
+   var hows=[
+    '<b>Country.</b> Each maker is filed under the country where it is headquartered. China: '+f('China')+'. West: '+f('West')+'. Unknown: '+f('Unknown')+' and the "Others" bucket.',
+    '<b>Requests and hours.</b> As OpenRouter publishes them, weekly, for the top makers and models.',
+    '<b>Est. dollars.</b> Our estimate: hours &times; 3,600 &times; the model\'s listed starting price per second (the first "from" figure on its OpenRouter page at our latest pull, '+dmyIso(__VD.price_asof)+'). Prices are frozen at that pull, so older weeks are valued at the price listed then. Actual spend depends on the settings used and is generally higher.',
+    '<b>Partial weeks.</b> A week is drawn dashed when it has not ended or its requests are under '+Math.round(100*__VD.partial_frac)+'% of the week before.'
+   ];
+   setH('vd_how',hows.map(function(x,i){return '<span style="display:block'+(i?';margin-top:6px':'')+'">'+x+'</span>';}).join(''));
+  })();
+
+  var ch=echarts.init(document.getElementById('vd_c'));
+  var buttons=document.querySelectorAll('#vd_seg button');
+  function pts(m,b,a,z){var o=[]; for(var i=a;i<=z;i++){var s=share(m,b,i); if(s!=null) o.push({value:[endMs(W[i]),+s.toFixed(2)],i:i});} return o;}
+  function draw(){
+   var nar=ch.getWidth()<560;
+   buttons.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-m')===mode);});
+   notes();
+   var series=[], leg=[];
+   ORDER.forEach(function(b){
+    var all=pts(mode,b,0,N-1), solid=all.filter(function(p){return !PART[W[p.i]];}), tail=all.filter(function(p){return p.i>=last;});
+    var lastPt=solid.length? solid[solid.length-1] : null;
+    if(lastPt){ lastPt.symbol='circle'; lastPt.symbolSize=7; lastPt.itemStyle={color:COL[b],borderColor:'#fff',borderWidth:1.5};
+     lastPt.label={show:true,position:'right',distance:7,formatter:function(q){return q.value[1].toFixed(1)+'%';},color:COL[b],fontFamily:MONO,fontSize:nar?10:11,fontWeight:700,
+       backgroundColor:'rgba(255,255,255,.92)',padding:[2,5],borderRadius:4}; }
+    var w=b==='Unknown'?2:3;
+    series.push({name:NAME[b],type:'line',smooth:false,symbol:'none',showSymbol:false,lineStyle:{width:w,color:COL[b]},itemStyle:{color:COL[b]},color:COL[b],
+      emphasis:{focus:'series'},animation:false,data:solid,labelLayout:{moveOverlap:'shiftY'},z:3});
+    if(tail.length>1) series.push({name:NAME[b]+' (partial week)',type:'line',smooth:false,symbol:'none',lineStyle:{width:w,color:COL[b],type:'dashed'},itemStyle:{color:COL[b]},
+      animation:false,data:tail,z:2});
+    leg.push(NAME[b]);
+   });
+   ch.setOption({
+    legend:{top:0,data:leg,itemWidth:14,itemHeight:8,textStyle:{fontFamily:MONO,fontSize:nar?10:11}},
+    grid:{left:nar?40:48,right:nar?52:62,top:34,bottom:30},
+    tooltip:{trigger:'axis',confine:true,backgroundColor:'#fff',borderColor:'#e7e1d6',borderWidth:1,padding:[10,12],
+     extraCssText:'white-space:normal;max-width:min(300px,calc(100vw - 32px));',
+     textStyle:{color:'#181a1f',fontSize:12,fontFamily:SANS},axisPointer:{type:'line',lineStyle:{color:'#c9cdd4'}},
+     formatter:function(ps){
+      if(!ps||!ps.length) return '';
+      var i=-1; for(var k=0;k<ps.length;k++){ if(ps[k].data&&ps[k].data.i!=null){i=ps[k].data.i; break;} }
+      if(i<0) return '';
+      var h='<div style="font-family:'+MONO+';font-size:11px;color:#6a7180;margin-bottom:6px">Week ending '+dmy(endMs(W[i]),true)+(PART[W[i]]?' (partial week)':'')+'</div>';
+      ORDER.forEach(function(b){
+       var s=share(mode,b,i); if(s==null) return;
+       var v=__VD[mode][b][i];
+       var cnt= mode==='usd'? '$'+fmtN(v) : (mode==='hrs'? fmtN(v)+' h' : fmtN(v));
+       h+='<div style="display:flex;justify-content:space-between;gap:18px;margin-top:3px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:9px;background:'+COL[b]+';margin-right:6px"></span>'+NAME[b]+'</span><b style="font-family:'+MONO+'">'+s.toFixed(1)+'%</b></div>'+
+          '<div style="color:#6a7180;font-size:10.5px;margin:0 0 2px 15px">'+cnt+'</div>';
+      });
+      var t=total(mode,i);
+      if(t==null) h+='<div style="margin-top:6px;color:#6a7180">No hours published for this week.</div>';
+      else h+='<div style="margin-top:6px;padding-top:5px;border-top:1px solid #e7e1d6;display:flex;justify-content:space-between;gap:18px"><span>Total '+BASIS[mode]+'</span><b style="font-family:'+MONO+'">'+(mode==='usd'?'$'+fmtN(t):(mode==='hrs'?fmtN(t)+' h':fmtN(t)))+'</b></div>'+
+        (mode==='usd'?'<div style="color:#6a7180;font-size:10.5px;margin-top:3px">Our estimate, priced models only.</div>':(mode==='hrs'?'<div style="color:#6a7180;font-size:10.5px;margin-top:3px">Includes our split of models outside the top list.</div>':''));
+      return h;
+     }},
+    xAxis:{type:'time',min:endMs(W[0])-3*86400000,max:endMs(W[N-1])+3*86400000,splitNumber:nar?3:7,axisLabel:{hideOverlap:true,fontSize:nar?9.5:10.5,color:'#8d8676',fontFamily:MONO,
+      formatter:function(v){var d=new Date(v); return MONS[d.getUTCMonth()]+(d.getUTCMonth()===0||nar?" '"+String(d.getUTCFullYear()).slice(2):'');}},
+      axisLine:{lineStyle:{color:'#d8d2c6'}},axisTick:{show:false},splitLine:{show:false}},
+    yAxis:{type:'value',min:0,max:100,interval:25,axisLabel:{fontSize:nar?9.5:10.5,color:'#8d8676',fontFamily:MONO,formatter:'{value}%'},splitLine:{lineStyle:{color:'#efe9dd'}}},
+    series:series},true);
+  }
+  draw();
+  buttons.forEach(function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); draw(); }); });
+  window.addEventListener('resize',function(){ ch.resize(); draw(); });
+ })();
+});
+</script>
+
+
+
  <div class="panel reveal" style="animation-delay:.58s">
   <div class="phead">
    <div class="ptitle">Economic value over time <small>Weekly estimated $ value by bloc (stacked) — toggle to token volume</small></div>
@@ -10526,6 +10707,10 @@ __chartsReady( function(){
  #infra .chip{font:inherit;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:#3f4654;border-radius:8px;padding:5px 9px;cursor:pointer}
  #infra .chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
  #infra .chip[aria-pressed="false"]{opacity:.5;background:transparent;border-style:dashed}
+ #infra .ixctl .chip{border-color:var(--pc,var(--line));min-height:30px;padding:6px 10px}
+ #infra .ixctl .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--pc,#888) 14%,var(--paper));color:var(--ink)}
+ #infra .ixctl .chip[aria-pressed="false"]{opacity:1;background:transparent;border:1px dashed #b9b3a6;color:#5b6270}
+ #infra .ixctl .chip[aria-pressed="false"] i{background:#b9b3a6!important}
  #infra .seg{display:inline-flex;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px}
  #infra .seg button{border:0;background:transparent;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:7px 11px;border-radius:7px;cursor:pointer;transition:.15s}
  #infra .seg button:hover{color:var(--ink)} #infra .seg button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(24,26,31,.16),inset 0 0 0 1px var(--line)}
@@ -10674,8 +10859,10 @@ __chartsReady( function(){
  #infra .tgrid.tstack>.tcard{grid-column:auto;padding:12px 10px 4px}
  #infra .tstack .chart.tp{height:340px}
  #infra .tstack .chart.ty{height:200px}
+ #infra .tstack .tcard.tnone .chart.tp{height:64px}
+ #infra .tstack .tcard.tnone .tyh,#infra .tstack .tcard.tnone .chart.ty,#infra .tstack .tcard.tnone .ixkey{display:none}
  #infra .tstack .tyh{font-family:var(--mono);font-size:11px;color:var(--dim);margin:4px 6px 0}
- @media(max-width:520px){#infra .tstack .chart.tp{height:290px} #infra .tstack .chart.ty{height:180px}}
+ @media(max-width:520px){#infra .tstack .chart.tp{height:290px} #infra .tstack .chart.ty{height:180px} #infra .tstack .tcard.tnone .chart.tp{height:64px}}
  #infra .a3row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4px 24px;align-items:start}
  #infra .hwgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
  #infra .hwc{border:1px solid var(--line);border-radius:12px;padding:9px 12px 10px;background:var(--paper);min-width:0}
@@ -11360,7 +11547,7 @@ __chartsReady( function(){
  var CHIPS=(INFRA_DATA.chips||[]).slice().sort(function(a,b){return a.rank-b.rank;}), CHIPM={};
  CHIPS.forEach(function(c){CHIPM[c.chip]=c;});
 
- var NBC='#0e8aa8', NBC2='#0a4a5e', NB_FULL_DAY=24;
+ var NBC='#0a86b8', NBC2='#0a4a5e', NB_FULL_DAY=24;
  var NB=(function(){
   var D=INFRA_DATA.nebius;
   if(!D||!D.facts||!D.list||!D.spot) return null;
@@ -11398,6 +11585,23 @@ __chartsReady( function(){
  function nbDm(iso){return pds(Date.parse(iso+'T00:00:00Z'));}
  function nbHourTxt(s){return s.slice(11,16)+' UTC '+isoTxt(s.slice(0,10));}
  function nbDot(spot,j){var c=(spot&&j)?NBC2:NBC; return '<span style="display:inline-block;width:12px;height:0;border-top:2px '+(spot?'solid':'dashed')+' '+c+';margin-right:5px;vertical-align:middle"></span>';}
+ function nbSpotMean(c){
+  var sum={}, n={}, ks=[];
+  NB.spots[c].forEach(function(s){s.days.forEach(function(d){if(sum[d.i]==null){sum[d.i]=0; n[d.i]=0; ks.push(d.i);} sum[d.i]+=d.mean; n[d.i]++;});});
+  ks.sort(function(a,b){return a-b;});
+  return ks.map(function(i){return [i,sum[i]/n[i]];});
+ }
+ function nbSpotDrawn(c){
+  var raw=nbSpotMean(c);
+  if(ASM!=='med') return raw;
+  var by={}; raw.forEach(function(x){by[x[0]]=x[1];});
+  return raw.map(function(x){
+   var v=[]; for(var k=x[0]-6;k<=x[0];k++){if(by[k]!=null) v.push(by[k]);}
+   if(v.length<4) return null;
+   v.sort(function(a,b){return a-b;}); var m=v.length>>1;
+   return [x[0],v.length%2?v[m]:(v[m-1]+v[m])/2];
+  }).filter(function(x){return x;});
+ }
  function nbSeries(chips,IW){
   var out=[];
   chips.forEach(function(c){
@@ -11407,12 +11611,10 @@ __chartsReady( function(){
     if(held&&(!pts.length||pts[0][0]>tOf(IW))) pts.unshift([tOf(IW),held.usd]);
     var lt=tOf(dayOfIso(st[st.length-1].last)), lp=pts[pts.length-1];
     if(lp&&lt>lp[0]) pts.push([lt,lp[1]]);
-    if(pts.length) out.push({name:'Nebius on-demand list '+c,type:'line',z:3,animation:false,showSymbol:false,step:'end',lineStyle:{color:NBC,width:1.8,type:'dashed'},itemStyle:{color:NBC},data:pts,emphasis:{disabled:true}});
+    if(pts.length) out.push({name:'Nebius on-demand list '+c,type:'line',z:3,animation:false,showSymbol:false,step:'end',lineStyle:{color:NBC,width:1,type:'dashed'},itemStyle:{color:NBC},data:pts,emphasis:{disabled:true}});
    }
-   NB.spots[c].forEach(function(s,j){
-    var d=s.days.filter(function(x){return x.i>=IW;}).map(function(x){return [tOf(x.i),x.mean];});
-    if(d.length) out.push({name:'Nebius spot '+c+' '+s.region,type:'line',z:2,animation:false,showSymbol:false,lineStyle:{color:j?NBC2:NBC,width:1,opacity:.45},itemStyle:{color:j?NBC2:NBC,opacity:.45},data:d,emphasis:{disabled:true}});
-   });
+   var sm=nbSpotDrawn(c).filter(function(x){return x[0]>=IW;}).map(function(x){return [tOf(x[0]),x[1]];});
+   if(sm.length) out.push({name:'Nebius spot '+c+(ASM==='med'?' (7-day median of daily mean)':' (daily mean)'),type:'line',z:2,animation:false,showSymbol:false,lineStyle:{color:NBC,width:1,opacity:.85},itemStyle:{color:NBC},data:sm,emphasis:{disabled:true}});
   });
   return out;
  }
@@ -11428,7 +11630,9 @@ __chartsReady( function(){
       'The earliest archived copy that lists it is of '+isoTxt(cur.first));
     h+='<div style="margin-top:5px">'+nbDot(false)+'<b>Nebius on-demand list'+sfx+'</b> <b>'+f2(cur.usd)+'</b>'+nbSub('Posted by Nebius per GPU-hour, with a share of vCPUs and RAM. '+note+'.')+'</div>';
    }
-   NB.spots[c].forEach(function(s,j){
+   var sp=NB.spots[c], dm=sp.map(function(s){return s.by[i];}).filter(function(d){return d;});
+   if(dm.length>1) h+='<div style="margin-top:5px">'+nbDot(true)+'<b>Nebius spot'+sfx+', mean of '+dm.length+' regions</b> <b>'+f2(dm.reduce(function(a,d){return a+d.mean;},0)/dm.length)+'</b>'+nbSub(ASM==='med'?'Mean across regions; the thin line draws its 7-day median (drawn: '+(function(){var d=nbSpotDrawn(c).filter(function(x){return x[0]===i;})[0]; return d?f2(d[1]):'not enough days';})()+').':'The thin line.')+'</div>';
+   sp.forEach(function(s,j){
     var d=s.by[i]; if(!d) return;
     h+='<div style="margin-top:5px">'+nbDot(true,j)+'<b>Nebius spot (preemptible)'+sfx+', '+esc(s.region)+'</b> <b>'+f2(d.mean)+'</b>'+nbSub('Daily mean of its hourly prices, UTC day; low '+f2(d.lo)+', high '+f2(d.hi)+'.'+(s.k.floor!=null&&d.lo<=s.k.floor+1e-6?' The low is Nebius&rsquo;s posted minimum spot price.':'')+(d.date<NB.dyn?' Flat price until dynamic pricing began on '+isoTxt(NB.dyn)+'.':''))+'</div>';
    });
@@ -11436,15 +11640,9 @@ __chartsReady( function(){
   return h;
  }
  function nbKey(chips){
-  var h=[];
-  function nb(iso){return nbDm(iso).replace(/ /g,'&nbsp;');}
-  chips.forEach(function(c){
-   var st=NB.steps[c], sp=NB.spots[c].filter(function(s){return s.days.length;}), cur=st[st.length-1], sfx=chips.length>1?' '+esc(c):'';
-   if(cur) h.push('<span><i class="d" style="border-bottom-color:'+NBC+'"></i>Nebius on-demand list'+sfx+' <b>'+f2(cur.usd)+'</b> <em>'+(cur.eff?'from '+nb(cur.eff):'first seen '+nb(cur.first))+'</em></span>');
-   var ld=sp.map(function(s){return s.days[s.days.length-1].date;}).sort().pop();
-   if(ld) h.push('<span>Nebius spot (preemptible)'+sfx+': '+sp.map(function(s,j){return '<span style="white-space:nowrap"><i class="th" style="border-bottom-color:'+(j?NBC2:NBC)+'"></i>'+esc(s.region)+'</span>';}).join(' ')+' <em>to&nbsp;'+nb(ld)+'</em></span>');
-  });
-  return h.join('');
+  var ld='', who=chips.length>1?' ('+chips.map(esc).join(', ')+')':'';
+  chips.forEach(function(c){NB.spots[c].forEach(function(s){if(s.days.length){var d=s.days[s.days.length-1].date; if(d>ld) ld=d;}});});
+  return '<span><i class="d" style="border-bottom-color:'+NBC+';border-bottom-width:2px"></i>Nebius'+who+': list (dashed), spot (thin) as the mean of its regions'+(ASM==='med'?', 7-day median':'')+', region mix varies'+(ld?' <em>to&nbsp;'+nbDm(ld).replace(/ /g,'&nbsp;')+'</em>':'')+'</span>';
  }
  function nbSpotStats(chip){
   var x=(NB.D.spot.stats||[]).filter(function(q){return q.gpu===chip;})[0];
@@ -11455,16 +11653,16 @@ __chartsReady( function(){
  var NB_LASTHOUR=NB?NB.D.spot.skus.map(function(k){return k.latest.hour;}).sort().pop():null;
  var NB_CAP=NB?(function(){var C=NB.D.list.captures, w=C.wayback||{}, s=C.site||C.docs||{}; return {n:w.n,first:w.first,last:w.last,site:s.last};})():null;
  function nbIntroTxt(){
-  return 'Cyan marks '+nbLink('site','Nebius')+', a cloud that posts its own prices: its on-demand list and its spot (preemptible) prices are drawn in Panel A and read in Panel D, and they enter no other figure on this page.';
+  return 'Blue marks '+nbLink('site','Nebius')+', a cloud that posts its own prices: its on-demand list and its spot (preemptible) prices are drawn in Panel A and read in Panel D, and they enter no other figure on this page.';
  }
  function nbCapTxt(){
-  return '<b>Cyan lines are Nebius&rsquo;s own posted prices.</b> Dashed: its on-demand list price per GPU-hour, a share of vCPUs and RAM included, read from '+NB_CAP.n+' archived copies of its '+nbLink('site','price page')+' ('+nbLink('archive','Internet Archive')+', '+isoTxt(NB_CAP.first)+' to '+isoTxt(NB_CAP.last)+') and the page itself on '+isoTxt(NB_CAP.site)+'; each step is drawn on the first copy that shows the new price, or on its effective date where Nebius gave one. Thin line: its spot price for preemptible capacity, from its public '+nbLink('docs_spot','spot-price API')+', as the daily mean of its hourly prices over whole UTC days, one line per region; the price was flat until it first moved on '+isoTxt(NB.dyn)+' (our reading of the hourly series). Nebius can reclaim spot capacity. None of it enters a change, reading, median or figure elsewhere on this page.';
+  return '<b>Blue lines are Nebius&rsquo;s own posted prices.</b> Dashed: its on-demand list price per GPU-hour, a share of vCPUs and RAM included, read from '+NB_CAP.n+' archived copies of its '+nbLink('site','price page')+' ('+nbLink('archive','Internet Archive')+', '+isoTxt(NB_CAP.first)+' to '+isoTxt(NB_CAP.last)+') and the page itself on '+isoTxt(NB_CAP.site)+'; each step is drawn on the first copy that shows the new price, or on its effective date where Nebius gave one. Thin line: its spot price for preemptible capacity, from its public '+nbLink('docs_spot','spot-price API')+', as the daily mean of its hourly prices over whole UTC days, then averaged across its regions into one line per GPU, or its 7-day median when Lines is set to 7-day median (the tooltip lists each region with its low and high; the mix of regions changes over time, so the line moves with that mix as well as with price); the price was flat until it first moved on '+isoTxt(NB.dyn)+' (our reading of the hourly series). Nebius can reclaim spot capacity. None of it enters a change, reading, median or figure elsewhere on this page.';
  }
  function nbDefTxt(){
   var sd=nbSaid('avg'), sf=nbSaid('floor'), su=nbSaid('uncapped'), oth=[];
   NB.D.list.runs.forEach(function(r){if(!CHIPM[r.gpu]&&oth.indexOf(r.gpu)<0) oth.push(r.gpu);});
   NB.D.spot.skus.forEach(function(k){if(!CHIPM[k.gpu]&&oth.indexOf(k.gpu)<0) oth.push(k.gpu);});
-  return '<p><b>Nebius posted prices (cyan).</b> One cloud&rsquo;s own prices, drawn on the charts of the tiers it lists. On-demand list: USD per GPU-hour with a share of vCPUs and RAM in the price. A step sits on the first archived copy of its price page that shows the new price, or on the effective date where Nebius posted a price ahead of that date; between two copies the date of the change is not known, and the tooltip says so. Spot (preemptible): Nebius&rsquo;s hourly prices per region from its API.'+(sd?' Nebius says &ldquo;'+esc(sd.text)+'&rdquo;':'')+' A daily mean here uses whole UTC days. The price was flat until it first moved on '+isoTxt(NB.dyn)+' (our reading of the hourly series).'+(sf?' Nebius says &ldquo;'+esc(sf.text)+'&rdquo;':'')+(su?' Nebius says &ldquo;'+esc(su.text)+'&rdquo; A spot line can run above the dashed on-demand line.':'')+' Nebius can stop a spot machine when it needs the capacity.'+
+  return '<p><b>Nebius posted prices (blue).</b> One cloud&rsquo;s own prices, drawn on the charts of the tiers it lists. On-demand list: USD per GPU-hour with a share of vCPUs and RAM in the price. A step sits on the first archived copy of its price page that shows the new price, or on the effective date where Nebius posted a price ahead of that date; between two copies the date of the change is not known, and the tooltip says so. Spot (preemptible): Nebius&rsquo;s hourly prices per region from its API.'+(sd?' Nebius says &ldquo;'+esc(sd.text)+'&rdquo;':'')+' A daily mean here uses whole UTC days. The price was flat until it first moved on '+isoTxt(NB.dyn)+' (our reading of the hourly series).'+(sf?' Nebius says &ldquo;'+esc(sf.text)+'&rdquo;':'')+(su?' Nebius says &ldquo;'+esc(su.text)+'&rdquo; A spot line can run above the dashed on-demand line.':'')+' Nebius can stop a spot machine when it needs the capacity.'+
    (oth.length?' Nebius also posts '+listJoin(oth.map(esc))+', which have no rent index on this page and are not drawn.':'')+' Reserve rates and posted spot floors are not drawn.</p>';
  }
  var TREND_DAYS=90, FLAT_BAND=2, TURN_DAYS=30, YEAR_DAYS=365, TOL_D=7, TOL_M=45, LAUNCH_EDGE=30, SHORT_HIST=60, AFTER_DAYS=45;
@@ -11613,30 +11811,10 @@ __chartsReady( function(){
 
  var PROVS=[]; GPUS.forEach(function(s){if(PROVS.indexOf(s.provider)<0) PROVS.push(s.provider);});
  var onP={}; PROVS.forEach(function(p){onP[p]=true;});
- var onN=true;
+ var onN=false, ASM='med';   // Nebius is off by default; daily indexes are drawn as their 7-day median (ASM 'raw' = each day's print)
+ var GRIDL='#f4efe5';
  function heldPrint(s,i){var j=-1; for(var q=0;q<s.idx.length;q++){if(s.idx[q]<=i) j=s.idx[q]; else break;} return j<0?null:{i:j,v:s.v[j]};}
  function endName(s){return s.daily?pname(s):rowLbl(s).replace(s.provider+' ','')+' contract';}
- function ratioOf(i){var Y=BY.sa_h100_1y, C=BY.sa_h100; return (!Y||!C||Y.v[i]==null||C.v[i]==null)?null:Y.v[i]/C.v[i];}
- function pct0(r){return Math.round(r*100)+'%';}
- function ratioMarks(from){
-  var Y=BY.sa_h100_1y; if(!Y) return [];
-  var P=Y.idx.filter(function(i){return i>=from&&ratioOf(i)!=null;}); if(!P.length) return [];
-  var L=P[P.length-1], A=null;
-  P.forEach(function(i){var d=Math.abs(L-YEAR_DAYS-i); if(d<=20&&(A===null||d<Math.abs(L-YEAR_DAYS-A))) A=i;});
-  return A===null?[L]:[A,L];
- }
- function bracket(ch,V){
-  var g=GAP;
-  if(!g||ch.getWidth()<300||['sa_h100','sd_h100','on_h100'].some(function(id){return V.indexOf(BY[id])<0;})) return [];
-  var t=tOf(g.i), p1=ch.convertToPixel({xAxisIndex:0,yAxisIndex:0},[t,g.sa]), p2=ch.convertToPixel({xAxisIndex:0,yAxisIndex:0},[t,g.mid]);
-  if(!p1||!p2||isNaN(p1[0])||isNaN(p2[0])) return [];
-  var x=p1[0]-8, y1=p1[1], y2=p2[1], col='#3f4654', k=[];
-  k.push({type:'line',silent:true,z:11,shape:{x1:x,y1:y1,x2:x,y2:y2},style:{stroke:col,lineWidth:2}});
-  k.push({type:'line',silent:true,z:11,shape:{x1:x-3,y1:y1,x2:x+3,y2:y1},style:{stroke:col,lineWidth:2}});
-  k.push({type:'line',silent:true,z:11,shape:{x1:x-3,y1:y2,x2:x+3,y2:y2},style:{stroke:col,lineWidth:2}});
-  k.push({type:'text',silent:true,z:11,x:x+3,y:Math.min(y1,y2)-5,style:{text:'SemiAnalysis\n'+(g.dSd>=0?'+':MINUS)+'$'+f2(Math.abs(g.dSd))+' / '+(g.dOn>=0?'+':MINUS)+'$'+f2(Math.abs(g.dOn)),fill:col,font:'600 10px '+MONO,lineHeight:12,textAlign:'right',textVerticalAlign:'bottom',stroke:'#fff',lineWidth:3}});
-  return k;
- }
  function tipRows(ps,V,nbc){
    if(!ps||!ps.length) return '';
    var t=ps[0].axisValue, i=iOf(t); if(i<0) return '';
@@ -11646,7 +11824,7 @@ __chartsReady( function(){
    V.forEach(function(s){
     if(i<s.first||i>s.last) return;
     var txt;
-    if(s.v[i]!=null) txt='<b>'+f2(s.v[i])+'</b>';
+    if(s.v[i]!=null) txt='<b>'+f2(s.v[i])+'</b>'+((s.daily&&s.tm[i]!=null)?' <span style="color:#6a7180">7-day median <b style="color:#181a1f">'+f2(s.tm[i])+'</b></span>':'');
     else if(!s.daily){var hp=heldPrint(s,i); txt='<b>'+f2(hp.v)+'</b> <span style="color:#6a7180">(print of '+pdt(tOf(hp.i))+', held)</span>';}
     else {
      var rm=s.rem.filter(function(r){return r.i===i;})[0];
@@ -11664,6 +11842,20 @@ __chartsReady( function(){
  var IW=(function(){var d=new Date(tOf(GL)); return Math.max(0,iOf(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-WIN_MONTHS,d.getUTCDate())));})();
  var RULE_OFF=0;
  var AWINS=[['all','All'],[24,'2 years'],[12,'1 year'],[6,'6 months']], AWIN='all';
+ var PREFK='ix_a_prefs_v1';
+ function prefSave(){try{localStorage.setItem(PREFK,JSON.stringify({p:onP,n:onN,m:ASM,w:AWIN}));}catch(e){}}
+ (function(){
+  var r=null; try{r=JSON.parse(localStorage.getItem(PREFK)||'null');}catch(e){r=null;}
+  if(!r||typeof r!=='object') return;
+  if(r.p&&typeof r.p==='object') PROVS.forEach(function(p){if(typeof r.p[p]==='boolean') onP[p]=r.p[p];});
+  if(typeof r.n==='boolean') onN=r.n;
+  if(r.m==='raw'||r.m==='med') ASM=r.m;
+  if(AWINS.some(function(w){return w[0]===r.w;})) AWIN=r.w;
+ })();
+ function lastDrawn(s){
+  if(s.daily&&ASM==='med'){for(var i=s.last;i>=s.first;i--){if(s.tm[i]!=null) return {i:i,v:s.tm[i]};}}
+  return {i:s.last,v:s.lastv};
+ }
  function aStart(V){
   var f=Math.min.apply(null,V.map(function(s){return s.first;}));
   if(AWIN==='all') return f;
@@ -11696,12 +11888,17 @@ __chartsReady( function(){
  function yoyRaw(s,q){return s.v[q]!=null&&(s.tm[q]==null||!!s.yy[q]);}
  GPUS.forEach(function(s){if(!s.daily) return; [[s.r12,YEAR_DAYS],[s.r90,TREND_DAYS]].forEach(function(x){if(x[0]) RULE_OFF=Math.max(RULE_OFF,Math.abs(x[0].from-(GL-x[1])));});});
  function aTicks(ch){return Math.max(3,Math.min(12,Math.floor(ch.getWidth()/130)));}   // about one date label per 130px
+ function dotKey(list){
+  var g=[]; list.forEach(function(s){if(lineDash(s)==='dotted'&&g.indexOf(s.gpu)<0) g.push(s.gpu);});
+  return g.length?'<span><i class="dt" style="border-bottom-color:#6a7180"></i>dotted line: '+g.map(esc).join(', ')+'</span>':'';
+ }
  function renderTier(o){
   var ch=o.ch, t=o.t, V=t.ss.filter(function(s){return onP[s.provider];}), w=ch.getWidth(), ph=phoneView();
+  var card=ch.getDom().closest('.tcard'); if(card) card.classList.toggle('tnone',!V.length);
   if(!V.length){
    o.xMin=null;
    put('ix_a_k'+o.k,'');
-   ch.setOption({title:{text:'No index from the selected providers',left:'center',top:'middle',textStyle:{color:DIM,fontFamily:SANS,fontSize:12,fontWeight:400}},
+   ch.setOption({title:{text:'Select a provider above to draw this tier',left:'center',top:'middle',textStyle:{color:DIM,fontFamily:SANS,fontSize:12,fontWeight:400}},
     xAxis:{show:false},yAxis:{show:false},series:[],tooltip:{show:false},grid:{show:false}},true);
    return;
   }
@@ -11713,33 +11910,25 @@ __chartsReady( function(){
    if(step){
     data=s.idx.filter(function(i){return i>=IW;}).map(function(i){return [tOf(i),s.v[i]];});
     var hp=heldPrint(s,IW); if(hp&&hp.i<IW) data.unshift({value:[tOf(IW),hp.v],symbol:'none'});
-    if(s.id==='sa_h100_1y'&&BY.sa_h100&&onP[BY.sa_h100.provider]){
-     var RM=ratioMarks(IW).map(tOf);
-     data=data.map(function(d){
-      if(!Array.isArray(d)||RM.indexOf(d[0])<0) return d;
-      var r=ratioOf(iOf(d[0]));
-      return {value:d,label:{show:true,position:'bottom',distance:7,formatter:pct0(r),color:c,fontFamily:MONO,fontSize:ph?10.5:9.5,fontWeight:600,textBorderColor:'#fff',textBorderWidth:3}};
-     });
-    }
-   } else data=seg(s.v,IW,null);
+   } else data=seg(ASM==='med'?s.tm:s.v,IW,null,s.v);
    return {name:s.short,type:'line',z:step?5:4,animation:false,showSymbol:step,symbol:'circle',symbolSize:5,step:step?'end':false,
-    lineStyle:{color:c,width:step?2:1.7,type:lineDash(s)},itemStyle:{color:c,borderColor:'#fff',borderWidth:1},data:data,emphasis:{disabled:true}};
+    lineStyle:{color:c,width:2,type:lineDash(s)},itemStyle:{color:c,borderColor:'#fff',borderWidth:1},data:data,emphasis:{disabled:true}};
   });
-  var RL={color:'#a49d8f',width:1,type:[3,3]};
+  var RL={color:'#d3cdbf',width:1,type:[2,3]};
   series[0].markLine={silent:true,symbol:'none',animation:false,lineStyle:RL,
-   label:{show:true,position:'end',distance:2,color:DIM,fontFamily:MONO,fontSize:ph?10.5:9.5},
+   label:{show:true,position:'end',distance:2,color:'#9a9486',fontFamily:MONO,fontSize:9},
    data:[{xAxis:tOf(GL-YEAR_DAYS),label:{formatter:'12m'}},{xAxis:tOf(GL-TREND_DAYS),label:{formatter:TREND_DAYS+'d'}}].filter(function(d){return d.xAxis>xMin;})};
   series=series.concat(nbSeries(nbc,IW));
   var lab=w>=(ph?380:300), M={top:16,bottom:28}, key=document.getElementById('ix_a_k'+o.k);
-  if(key) key.innerHTML=(lab?'':V.map(function(s){return '<span><i'+(lineDash(s)==='dotted'?' class="dt"':'')+' style="border-bottom-color:'+colA(s)+'"></i>'+esc(endName(s))+' <b>'+f2(s.lastv)+'</b> <em>'+pds(tOf(s.last))+'</em></span>';}).join(''))+(nbc.length?nbKey(nbc):'');
+  if(key) key.innerHTML=(lab?'':V.map(function(s){var L=lastDrawn(s); return '<span><i'+(lineDash(s)==='dotted'?' class="dt"':'')+' style="border-bottom-color:'+colA(s)+'"></i>'+esc(endName(s))+' <b>'+f2(L.v)+'</b>'+((s.daily&&ASM==='med')?' <em>7-day median</em>':'')+' <em>'+pds(tOf(L.i))+'</em></span>';}).join(''))+(lab?dotKey(V):'')+(nbc.length?nbKey(nbc):'');
   o.right=lab?Math.max(92,yoyLabW(V,ph)+14,Math.ceil(Math.max.apply(null,V.map(function(s){return endName(s).length;}))*6.1)+20):14; o.left=ph?44:42;   // room for the widest year-on-year end label (and the price ends)   // both charts of the card use these margins, so their dates line up
   ch.setOption({useUTC:true,grid:{left:o.left,right:o.right,top:M.top,bottom:M.bottom},
    tooltip:tip({trigger:'axis',axisPointer:{type:'line',lineStyle:{color:DIM,type:'dashed'}},formatter:function(ps){return tipRows(ps,V,nbc);}}),
-   xAxis:Object.assign(xAxis(xMin,xMax,narrowOf(ch),ph),{splitNumber:aTicks(ch)}),
-   yAxis:{type:'value',min:0,splitNumber:4,axisLabel:axL(null,ph),splitLine:{lineStyle:{color:GRID}}},
+   xAxis:Object.assign(xAxis(xMin,xMax,narrowOf(ch),ph),{splitNumber:aTicks(ch),splitLine:{show:false}}),
+   yAxis:{type:'value',min:0,splitNumber:4,axisLabel:axL(null,ph),splitLine:{lineStyle:{color:GRIDL}}},
    series:series},true);
-  placeEnds(ch,'ix_a_e'+o.k,V.map(function(s){return {t:tOf(s.last),v:s.lastv,c:colA(s),tc:txtA(s),held:!s.daily,l1:endName(s),l2:f2(s.lastv)+' '+DOT+' '+pds(tOf(s.last))};}),xMax,M,
-   function(){return bracket(ch,V);},lab,tOf(GL));
+  placeEnds(ch,'ix_a_e'+o.k,V.map(function(s){var L=lastDrawn(s); return {t:tOf(L.i),v:L.v,c:colA(s),tc:txtA(s),held:!s.daily,l1:endName(s),l2:f2(L.v)+((s.daily&&ASM==='med')?' med':'')+' '+DOT+' '+pds(tOf(L.i))};}),xMax,M,
+   null,lab,tOf(GL));
  }
  function yoySeg(s,w0){
   var SO=[],DO=[],prevI=-1,prevK=null,pv=null;
@@ -11763,7 +11952,7 @@ __chartsReady( function(){
    if(key) key.innerHTML='';
    ch.setOption({title:{text:msg,left:'center',top:'middle',textStyle:{color:DIM,fontFamily:SANS,fontSize:12,fontWeight:400}},xAxis:{show:false},yAxis:{show:false},series:[],tooltip:{show:false},grid:{show:false}},true);
   }
-  if(!V.length){empty('No index from the selected providers'); return;}
+  if(!V.length){empty(''); return;}
   if(o.xMin==null) return;
   var lab=o.right>14, series=[];
   V.forEach(function(s){
@@ -11787,17 +11976,15 @@ __chartsReady( function(){
    var weak=!!(last&&last.why.length), lbl=last?yoyLbl(s,last):'';
    ends.push({s:s,last:last,i:lastI,weak:weak});
    var base={type:'line',animation:false,showSymbol:step,symbol:'circle',symbolSize:5,step:step?'end':false,connectNulls:false,emphasis:{disabled:true},itemStyle:{color:c,borderColor:'#fff',borderWidth:1}};
-   var main=Object.assign({},base,{name:s.short,z:4,lineStyle:{color:c,width:step?2:1.7,type:lineDash(s)},data:sol});
+   var main=Object.assign({},base,{name:s.short,z:4,lineStyle:{color:c,width:2,type:lineDash(s)},data:sol});
    var dot2=dt.some(function(d){return d[1]!=null;})?Object.assign({},base,{name:s.short+' (weak base)',z:3,showSymbol:false,lineStyle:{color:c,width:1.5,type:[2,3]},data:dt}):null;
-   var host=(dot2&&weak&&!step)?dot2:main;
-   host.endLabel={show:lab&&!!last,formatter:lbl,color:txtA(s),fontFamily:MONO,fontSize:ph?10.5:10,fontWeight:weak?400:700,distance:6,textBorderColor:'#fff',textBorderWidth:3};
-   host.labelLayout={moveOverlap:'shiftY'};
+   ends[ends.length-1].lbl=lbl;
    series.push(main); if(dot2) series.push(dot2);
   });
   if(!series.length){empty('No index here has a year of history in this window'); return;}
-  if(key) key.innerHTML=lab?'':ends.map(function(e){return '<span><i style="border-bottom-color:'+colA(e.s)+'"></i>'+esc(yoyName(e.s))+' <b>'+yoyTxt(e.last.c)+(e.weak?'\u2020':'')+'</b> <em>'+pds(tOf(e.i))+'</em></span>';}).join('')+
+  if(key) key.innerHTML=(lab?'':ends.map(function(e){return '<span><i style="border-bottom-color:'+colA(e.s)+'"></i>'+esc(yoyName(e.s))+' <b>'+yoyTxt(e.last.c)+(e.weak?'\u2020':'')+'</b> <em>'+pds(tOf(e.i))+'</em></span>';}).join(''))+(lab?dotKey(ends.map(function(e){return e.s;})):'')+
    (anyWeak?'<span><i class="pre"></i>dotted'+(V.some(function(s){return !s.daily;})?' or hollow':'')+(ends.some(function(e){return e.weak;})?', \u2020':'')+': weak base (see definitions)</span>':'');
-  series[0].markLine={silent:true,symbol:'none',animation:false,lineStyle:{color:'#8d8676',width:1},label:{show:false},data:[{yAxis:0}]};
+  series[0].markLine={silent:true,symbol:'none',animation:false,lineStyle:{color:'#b9b3a6',width:1},label:{show:false},data:[{yAxis:0}]};
   var lo=Math.min(0,Math.min.apply(null,all)), hi=Math.max(0,Math.max.apply(null,all));
   var STP=[5,10,20,25,50,100,200], st=STP.filter(function(x){return Math.ceil(hi/x)-Math.floor(lo/x)<=6;})[0]||500;
   ch.setOption({useUTC:true,grid:{left:o.left,right:o.right,top:12,bottom:28},
@@ -11808,9 +11995,33 @@ __chartsReady( function(){
      var y=s.daily?s.yy[i]:(function(){var hp=heldPrint(s,i); return hp?s.yy[hp.i]:null;})(); if(!y) return;
      h+='<div style="margin-top:4px">'+dot(colA(s))+'<b>'+esc(s.short)+'</b> <b>'+yoyTxt(y.c)+'</b> <span style="color:#6a7180">against '+pdt(tOf(y.b))+(s.daily?'':' (print to print)')+(y.why.length?'; '+y.why.join('; '):'')+'</span></div>';});
     return h;}}),
-   xAxis:Object.assign(xAxis(o.xMin,o.xMax,narrowOf(ch),ph),{splitNumber:aTicks(ch)}),
-   yAxis:{type:'value',min:Math.floor(lo/st)*st,max:Math.ceil(hi/st)*st,interval:st,axisLabel:axL({formatter:function(v){return (v>0?'+':(v<0?MINUS:''))+Math.abs(v)+'%';}},ph),splitLine:{lineStyle:{color:GRID}}},
+   xAxis:Object.assign(xAxis(o.xMin,o.xMax,narrowOf(ch),ph),{splitNumber:aTicks(ch),splitLine:{show:false}}),
+   yAxis:{type:'value',min:Math.floor(lo/st)*st,max:Math.ceil(hi/st)*st,interval:st,axisLabel:axL({formatter:function(v){return (v>0?'+':(v<0?MINUS:''))+Math.abs(v)+'%';}},ph),splitLine:{lineStyle:{color:GRIDL}}},
    series:series},true);
+  placeEndsY(ch,'ix_a_ye'+o.k,lab?ends.filter(function(e){return e.last;}).map(function(e){return {t:tOf(e.i),v:e.last.c,c:colA(e.s),tc:txtA(e.s),weak:e.weak,text:e.lbl};}):[],o.xMax,{top:12,bottom:28});
+ }
+ function placeEndsY(ch,gid,items,xMaxT,m){
+  function clear(){ch.setOption({graphic:[{id:gid,type:'group',children:[]}]},{replaceMerge:['graphic']});}
+  if(!items.length){clear(); return;}
+  var LH=13, H=ch.getHeight(), top=m.top-LH/2, bot=H-m.bottom+LH/2;
+  var xr=ch.convertToPixel({xAxisIndex:0,yAxisIndex:0},[xMaxT,0]);
+  if(!xr||isNaN(xr[0])){clear(); return;}
+  var P=items.map(function(it){var pt=ch.convertToPixel({xAxisIndex:0,yAxisIndex:0},[it.t,it.v]); return {it:it,x:pt[0],y:pt[1],pos:pt[1]-LH/2};}).filter(function(p){return !isNaN(p.y)&&!isNaN(p.x);});
+  if(!P.length){clear(); return;}
+  P.sort(function(a,b){return a.y-b.y;});
+  for(var pass=0;pass<4;pass++){
+   P[0].pos=Math.max(P[0].pos,top);
+   for(var i=1;i<P.length;i++) P[i].pos=Math.max(P[i].pos,P[i-1].pos+LH);
+   var over=P[P.length-1].pos+LH-bot;
+   if(over>0){P[P.length-1].pos-=over; for(var k=P.length-2;k>=0;k--) P[k].pos=Math.min(P[k].pos,P[k+1].pos-LH);}
+  }
+  var lx=xr[0]+12, g=[];
+  P.forEach(function(p){
+   var ly=p.pos+LH/2;
+   g.push({type:'line',silent:true,z:9,shape:{x1:p.x+2,y1:p.y,x2:lx-3,y2:ly},style:{stroke:p.it.c,lineWidth:1,opacity:.5,lineDash:(xr[0]-p.x>24)?[2,2]:null}});
+   g.push({type:'text',silent:true,z:10,x:lx,y:p.pos,style:{text:p.it.text,fill:p.it.tc,font:(p.it.weak?'400 ':'700 ')+'10px '+MONO,textVerticalAlign:'top',textAlign:'left'}});
+  });
+  ch.setOption({graphic:[{id:gid,type:'group',children:g}]},{replaceMerge:['graphic']});
  }
  var TCH=[];
  (function(){
@@ -11818,10 +12029,8 @@ __chartsReady( function(){
   grid.innerHTML=TIERS.map(function(t,k){return '<div class="tcard"><div class="tct">'+esc(t.name)+'<small>'+t.ss.length+' index'+(t.ss.length>1?'es':'')+', USD per GPU-hour</small></div><div class="chart tp" id="ix_a_t'+k+'"></div><div class="ixkey tkey" id="ix_a_k'+k+'"></div>'+
    '<div class="tyh">Change on a year earlier, % (our arithmetic)</div><div class="chart ty" id="ix_a_y'+k+'"></div><div class="ixkey tkey" id="ix_a_yk'+k+'"></div></div>';}).join('');
   var MO=GPUS.filter(function(s){return !s.daily;});
-  put('ix_a_gsub','One chart per tier, each with its own scale. Every window ends on '+pdt(tOf(GL))+'; All starts at the tier&rsquo;s first print. Thin vertical lines mark 12 months and '+TREND_DAYS+' days before '+pdt(tOf(GL))+' where they fall inside the window; each daily index&rsquo;s own 12-month and '+TREND_DAYS+'-day bases sit within '+RULE_OFF+' day'+(RULE_OFF===1?'':'s')+' of them. '+
-   'Under each price chart, each index&rsquo;s change on a year earlier, on the bar chart&rsquo;s basis (a daily index&rsquo;s trailing '+SMOOTH+'-day median against the one a year before; the contract print to print), from the first day a year of history exists. Dotted where the base is weak by the tests that hatch a bar; a latest value on a weak base carries &dagger;. Hover for the day&rsquo;s prices and changes.'+
-   MO.map(function(s){return ' The '+esc(s.title)+' is published at the start of some months, so it is drawn as a step held until the next print.';}).join('')+
-   (NB?(NB.lastT>tOf(GL)?' Nebius&rsquo;s own posted prices run to '+pdt(NB.lastT)+', so while they are shown the charts reach that day.':' Nebius&rsquo;s own posted prices run to '+pdt(NB.lastT)+'.'):''));
+  function gsubTxt(){return 'One chart per tier, each on its own scale, with the change on a year earlier below it. '+(ASM==='med'?'Each daily index is drawn as its 7-day median (switch to Daily for each day&rsquo;s print); the monthly contract is a step. ':'Each daily index is drawn as its print of each day (switch to 7-day median for the smoother line); the monthly contract is a step. ')+'Click a provider to hide its lines; Nebius&rsquo;s own posted prices stay off until switched on.';}
+  put('ix_a_gsub',gsubTxt());
   TIERS.forEach(function(t,k){
    var ch=mk('ix_a_t'+k); if(!ch) return;
    var o={t:t,ch:ch,k:k,cy:mk('ix_a_y'+k)}; o.render=function(){renderTier(o); renderYoy(o);}; TCH.push(o);
@@ -11831,14 +12040,17 @@ __chartsReady( function(){
   var ctl=document.getElementById('ix_a_ctl');
   if(ctl){
    ctl.innerHTML='<span class="grp"><b>Window</b><span class="seg" id="ix_a_win">'+AWINS.map(function(w){return '<button type="button" data-w="'+w[0]+'" aria-pressed="'+(w[0]===AWIN)+'"'+(w[0]===AWIN?' class="active"':'')+'>'+w[1]+'</button>';}).join('')+'</span></span>'+
-    '<span class="grp"><b>Provider</b>'+PROVS.map(function(p){return '<button type="button" class="chip" data-p="'+esc(p)+'" aria-pressed="true"><i style="background:'+PCOL[p]+'"></i>'+esc(p)+'</button>';}).join('')+'</span>'+
-    (NB?'<span class="grp"><b>Posted prices</b><button type="button" class="chip" data-n="1" aria-pressed="true"><i style="background:'+NBC+'"></i>Nebius</button></span>':'');
+    '<span class="grp"><b>Lines</b><span class="seg" id="ix_a_mode">'+[['raw','Daily'],['med','7-day median']].map(function(m){return '<button type="button" data-m="'+m[0]+'" aria-pressed="'+(m[0]===ASM)+'"'+(m[0]===ASM?' class="active"':'')+'>'+m[1]+'</button>';}).join('')+'</span></span>'+
+    '<span class="grp"><b>Show</b>'+PROVS.map(function(p){return '<button type="button" class="chip" data-p="'+esc(p)+'" style="--pc:'+PCOL[p]+'" aria-pressed="'+onP[p]+'"><i style="background:'+PCOL[p]+'"></i>'+esc(p)+'</button>';}).join('')+
+    (NB?'<button type="button" class="chip" data-n="1" style="--pc:'+NBC+'" aria-pressed="'+onN+'"><i style="background:'+NBC+'"></i>Nebius</button>':'')+'</span>';
    ctl.addEventListener('click',function(e){
     var wb=e.target.closest('#ix_a_win button');
-    if(wb){var v=wb.getAttribute('data-w'); AWIN=v==='all'?'all':+v; ctl.querySelectorAll('#ix_a_win button').forEach(function(x){x.classList.toggle('active',x===wb); x.setAttribute('aria-pressed',x===wb?'true':'false');}); TCH.forEach(function(o){o.render();}); return;}
+    if(wb){var v=wb.getAttribute('data-w'); AWIN=v==='all'?'all':+v; ctl.querySelectorAll('#ix_a_win button').forEach(function(x){x.classList.toggle('active',x===wb); x.setAttribute('aria-pressed',x===wb?'true':'false');}); prefSave(); TCH.forEach(function(o){o.render();}); return;}
+    var mb=e.target.closest('#ix_a_mode button');
+    if(mb){ASM=mb.getAttribute('data-m'); ctl.querySelectorAll('#ix_a_mode button').forEach(function(x){x.classList.toggle('active',x===mb); x.setAttribute('aria-pressed',x===mb?'true':'false');}); put('ix_a_gsub',gsubTxt()); prefSave(); TCH.forEach(function(o){o.render();}); return;}
     var b=e.target.closest('button.chip'); if(!b) return;
-    if(b.hasAttribute('data-n')){onN=!onN; b.setAttribute('aria-pressed',onN?'true':'false'); TCH.forEach(function(o){o.render();}); return;}
-    var k=b.getAttribute('data-p'); onP[k]=!onP[k]; b.setAttribute('aria-pressed',onP[k]?'true':'false');
+    if(b.hasAttribute('data-n')){onN=!onN; b.setAttribute('aria-pressed',onN?'true':'false'); prefSave(); TCH.forEach(function(o){o.render();}); return;}
+    var k=b.getAttribute('data-p'); onP[k]=!onP[k]; b.setAttribute('aria-pressed',onP[k]?'true':'false'); prefSave();
     TCH.forEach(function(o){o.render();});
    });
   }
@@ -11852,7 +12064,7 @@ __chartsReady( function(){
   }
   (function(){
    var mid=tierOf('H100');
-   put('ix_a_n1',(GAP?'In the '+esc(mid?mid.toLowerCase():'H100')+' chart <b>SemiAnalysis sits '+bd('$'+f2(Math.abs(GAP.dSd))+' ('+f1(Math.abs(GAP.pSd))+'%)')+' '+rel(GAP.dSd)+' Silicon Data and '+bd('$'+f2(Math.abs(GAP.dOn))+' ('+f1(Math.abs(GAP.pOn))+'%)')+' '+rel(GAP.dOn)+' Ornn on '+pdt(tOf(GAP.i))+'</b> (the bracket), while Silicon Data and Ornn are within '+bd('$'+f2(GAP.z))+' of each other that day'+(GAP.n>1?' ('+bd('$'+f2(GAP.aZ))+' apart on average over the '+GAP.n+' days with all three prints in the '+GAPWIN+' days to then)':'')+'; the table above gives the likely reason, and the note under it shows how the gap has moved.':'')+
+   put('ix_a_n1',(GAP?'In the '+esc(mid?mid.toLowerCase():'H100')+' chart <b>SemiAnalysis sits '+bd('$'+f2(Math.abs(GAP.dSd))+' ('+f1(Math.abs(GAP.pSd))+'%)')+' '+rel(GAP.dSd)+' Silicon Data and '+bd('$'+f2(Math.abs(GAP.dOn))+' ('+f1(Math.abs(GAP.pOn))+'%)')+' '+rel(GAP.dOn)+' Ornn on '+pdt(tOf(GAP.i))+'</b>, while Silicon Data and Ornn are within '+bd('$'+f2(GAP.z))+' of each other that day'+(GAP.n>1?' ('+bd('$'+f2(GAP.aZ))+' apart on average over the '+GAP.n+' days with all three prints in the '+GAPWIN+' days to then)':'')+'; the table above gives the likely reason, and the note under it shows how the gap has moved.':'')+
     (GAPB?' On the B200 that note compares Ornn with Silicon Data on '+pdt(tOf(GAPB.i))+', the last day both have a print.':''));
    var R=GPUS.filter(function(s){return s.r12;}), MISS=GPUS.filter(function(s){return !s.r12;}), MO=R.filter(function(s){return !s.daily;});
    var t='Each bar is the change in an index&rsquo;s trailing '+SMOOTH+'-day median over the 12 months to its last print; the dot is the same change over the last '+TREND_DAYS+' days. Medians at both ends, the same basis as Panel C, so one-day prints do not set the sign; each row runs over its own window.'+
@@ -11900,7 +12112,10 @@ __chartsReady( function(){
     '<p><b>The word with each tier.</b> Each daily index reads rising when its trailing '+SMOOTH+'-day median rose by over '+FLAT_BAND+'% in the last '+TREND_DAYS+' days, falling when it fell by over '+FLAT_BAND+'%, and flat in between. A tier reads rising, flat or falling when all its daily indexes read the same way, and mixed otherwise, with each index&rsquo;s own reading named. Rising becomes still rising only when every index also rose by over '+FLAT_BAND+'% in the last '+TURN_DAYS+' days. When the '+TURN_DAYS+'-day readings do not all match the word, the row says what the last '+TURN_DAYS+' days did and every index shows its '+TURN_DAYS+'-day change in brackets; elsewhere a '+TURN_DAYS+'-day change is shown only where it points the other way. When every index&rsquo;s 12-month change points against the word, the row adds where the tier stands on a year ago. The contract price is a monthly print, so it is compared print to print and kept out of the word.</p>',
     '<p><b>The change windows.</b> 12 months: the 7-day median on the index&rsquo;s last print day against the median nearest to '+YEAR_DAYS+' days earlier (within '+TOL_D+' days); '+TREND_DAYS+' and '+TURN_DAYS+' days the same way. For the contract price, the print against the print nearest to that date (within '+TOL_M+' days). A bar is hatched when its base sits within '+LAUNCH_EDGE+' days after the provider&rsquo;s public launch of the index (or before it), or within '+SHORT_HIST+' days of the index&rsquo;s first print; when the 7-day median then moves '+Math.round(STEP*100)+'% or more within '+AFTER_DAYS+' days, the note under the chart says so. A base sits on a step when the 7-day median moves '+Math.round(STEP*100)+'% or more within '+BASE_WIN+' days either side of it: the bar is then hatched, or the dot hollow, and the note says so.</p>',
     '<p>Each line in the time charts is a provider&rsquo;s own index, in USD per GPU-hour, on a seven-day calendar, over the window set by the buttons. Gaps of up to '+BRIDGE+' days are drawn through; longer gaps break the line. Nothing is filled in or extrapolated, and each line ends on its last print.</p>',
-    '<p><b>Change on a year earlier</b> (the chart under each price chart, our arithmetic). For a daily index, on each day with a trailing '+SMOOTH+'-day median: that median against the median nearest to '+YEAR_DAYS+' days earlier (within '+TOL_D+' days); the line starts on the first day such a base exists. Gaps of up to '+BRIDGE+' days are drawn through, as in the price chart; it breaks where no base exists for longer. For the contract price, each print against the print nearest to a year before it (within '+TOL_M+' days), held as a step until the next print; a print with no such base ends the step. A value is drawn dotted (a hollow marker on the contract step) when its base fails one of the tests that hatch a 12-month bar: before the provider&rsquo;s public launch or within '+LAUNCH_EDGE+' days after it, within '+SHORT_HIST+' days of the index&rsquo;s first print, or on a step in the 7-day median. A latest value on such a base carries &dagger;.</p>'];
+    '<p><b>Change on a year earlier</b> (the chart under each price chart, our arithmetic). For a daily index, on each day with a trailing '+SMOOTH+'-day median: that median against the median nearest to '+YEAR_DAYS+' days earlier (within '+TOL_D+' days); the line starts on the first day such a base exists. Gaps of up to '+BRIDGE+' days are drawn through, as in the price chart; it breaks where no base exists for longer. For the contract price, each print against the print nearest to a year before it (within '+TOL_M+' days), held as a step until the next print; a print with no such base ends the step. A value is drawn dotted (a hollow marker on the contract step) when its base fails one of the tests that hatch a 12-month bar: before the provider&rsquo;s public launch or within '+LAUNCH_EDGE+' days after it, within '+SHORT_HIST+' days of the index&rsquo;s first print, or on a step in the 7-day median. A latest value on such a base carries &dagger;.</p>',
+    '<p><b>The tier charts.</b> Every window ends on '+pdt(tOf(GL))+'; All starts at the tier&rsquo;s first print among the indexes shown. Thin vertical lines mark 12 months and '+TREND_DAYS+' days before '+pdt(tOf(GL))+' where they fall inside the window; each daily index&rsquo;s own 12-month and '+TREND_DAYS+'-day bases sit within '+RULE_OFF+' day'+(RULE_OFF===1?'':'s')+' of them. A daily index is drawn as its trailing '+SMOOTH+'-day median (the median of its prints in the week to that day, which needs '+SMOOTH_MIN+' prints) or, with Daily chosen, as its print of each day; the hover gives both. Hiding a provider takes its lines out of both charts of every tier and the axes refit to what is left; the choices are kept in this browser. The change on a year earlier always uses the median, and is dotted where the base is weak by the tests that hatch a bar.'+
+     GPUS.filter(function(s){return !s.daily;}).map(function(s){return ' The '+esc(s.title)+' is published at the start of some months, so it is drawn as a step held until the next print.';}).join('')+
+     (NB?(NB.lastT>tOf(GL)?' Nebius&rsquo;s own posted prices run to '+pdt(NB.lastT)+', so while they are shown the charts reach that day.':' Nebius&rsquo;s own posted prices run to '+pdt(NB.lastT)+'.'):'')+'</p>'];
    GPUS.forEach(function(s){
     var g=gapsOf(s), br=g.filter(function(r){return r.n<=BRIDGE;}), lg=g.filter(function(r){return r.n>BRIDGE;});
     var gtxt='';
