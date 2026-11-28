@@ -168,7 +168,7 @@ html.night{filter:invert(.9) hue-rotate(180deg);background:#fff}
  <h1 class="reveal" style="animation-delay:.08s"><span class="a">West</span><em>vs</em><span class="b">China</span></h1>
  <div class="rule reveal" style="animation-delay:.14s"></div>
  <p class="sub reveal" style="animation-delay:.2s" id="hero"><span id="hx_tok">&mdash;</span> &mdash; but tokens aren't dollars. <span id="hx_val"></span> Weekly (Mon–Sun, labeled by week-ending date), <span id="hx_span">&mdash;</span>.</p>
- <p class="src reveal" style="animation-delay:.24s">SOURCE OpenRouter public rankings + model catalog list prices · updated 2026-11-28 · weekly Mon–Sun buckets labeled by ending date · value = token volume × estimated $/token (free tier = $0)</p>
+ <p class="src reveal" style="animation-delay:.24s">SOURCE OpenRouter public rankings + model catalog list prices · updated 2026-11-29 · weekly Mon–Sun buckets labeled by ending date · value = token volume × estimated $/token (free tier = $0)</p>
 
  <div class="cards" id="cards"></div>
 
@@ -265,6 +265,8 @@ html.night{filter:invert(.9) hue-rotate(180deg);background:#fff}
  #video details.vddet{margin-top:8px;padding:8px 12px}
  #video details.vddet>summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--dim)}
  #video .vdsrc{margin:10px 0 6px}
+ #video .vdwide{font-size:13.5px;line-height:1.55;color:var(--ink);margin:0 0 10px;padding:8px 12px;border-left:3px solid #d83a2c;background:rgba(216,58,44,.05);max-width:96ch}
+ #video .vdwide b{font-weight:600}
  #video .chart{height:380px}
 </style>
 <div class="panel reveal" id="video" style="animation-delay:.57s">
@@ -273,17 +275,18 @@ html.night{filter:invert(.9) hue-rotate(180deg);background:#fff}
   <div class="ctrls"><div class="seg" id="vd_seg"><button data-m="req" class="active">Requests</button><button data-m="hrs">Hours</button><button data-m="usd">Est. dollars</button></div></div>
  </div>
  <p class="vdlead" id="vd_lead"></p>
+ <p class="vdwide" id="vd_wide"></p>
  <div id="vd_c" class="chart"></div>
  <p class="vdnote" id="vd_cov"></p>
  <p class="vdnote" id="vd_early"></p>
  <details class="vddet"><summary>How the three views are built</summary><p class="note" id="vd_how"></p></details>
- <p class="src vdsrc">SOURCE OpenRouter video rankings (openrouter.ai/rankings/video), weekly; requests and hours as published; country of each model maker and dollar estimate are ours.</p>
+ <p class="src vdsrc">SOURCE OpenRouter video rankings (openrouter.ai/rankings/video), weekly; requests and hours as published; country of each model maker and dollar estimate are ours. China cloud model market: IDC, China AI software market half-yearly tracker, H1 2026.</p>
 </div>
 <script>
 __chartsReady(function(){        /* echarts is inlined at the END of <body> */
  if(typeof echarts==='undefined') return;
  (function(){
-  const __VD = {"cov":[null,null,null,0.9847,0.9046,0.8907,0.8539,0.8664,0.8439,0.8468,0.8869,0.9469,0.9508,0.9218,0.9014,0.9096,0.9171,0.8055,0.8835,0.8127,0.6817,0.8078,0.7036,0.7172,0.7302,0.7196,0.7022,0.7212,0.732,0.7561,0.79,0.7417,0.7268,0.712,0.7206,0.7483],"hrs":{"China":[null,null,null,11.351,46.275,48.116,65.09,87.855,79.852,92.581,117.138,65.394,145.294,78.926,79.896,80.249,97.697,116.229,121.874,145.691,194.155,232.119,234.512,279.38,281.184,243.115,329.197,311.987,348.024,368.187,572.023,385.156,407.379,377.654,373.136,226.98],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.329,0.698,1.435,0.488,0.164,0.0,0.0,0.0,0.0,15.796,23.212,21.871,21.628,15.959],"West":[null,null,null,1.237,5.908,11.58,32.41,40.246,33.935,35.453,105.806,319.434,308.03,240.736,156.392,145.617,153.216,132.054,171.594,184.077,141.863,96.649,112.909,108.825,133.245,130.296,129.884,240.961,329.722,378.596,362.956,403.667,429.048,454.166,535.178,340.404]},"makers":{"China":["alibaba","bytedance","kwaivgi","minimax"],"Unknown":["tbc"],"West":["black-forest-labs","google","heygen","openai","runway","x-ai"]},"min_req":10000,"oth_hrs":[null,null,null,0.0,0.0188,0.0649,0.0389,0.0439,0.0476,0.0522,0.0457,0.0177,0.0183,0.0388,0.0475,0.0433,0.052,0.1055,0.0902,0.1312,0.2069,0.1922,0.241,0.2395,0.2698,0.2804,0.2978,0.2788,0.268,0.2439,0.21,0.2583,0.2732,0.288,0.2794,0.2517],"oth_req":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,1724,1345,1272,3414,1201],"partial":["2026-11-23"],"partial_frac":0.6,"price_asof":"2026-11-27","pulled":"2026-11-27","req":{"China":[480,837,2493,13997,21064,22030,34434,47998,34798,50713,53594,34632,60526,39954,41027,42785,52517,58721,57589,68884,88759,102190,104194,122531,119954,108633,144341,149173,164520,167943,228349,189631,199735,187919,179329,108835],"Unknown":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,9175,13816,12897,11919,8700],"West":[391,472,1770,1890,3332,6636,24758,30040,22661,21846,56585,169515,166563,130088,88106,85921,91004,78797,101379,105915,84462,54022,66897,63135,74784,72196,77794,126544,171735,199318,188553,209744,227431,234543,277042,176395]},"total_req":[871,1309,4263,15887,24396,28666,59192,78038,57459,72559,110179,204147,227089,170042,129133,128706,143521,137518,158968,174799,173221,156212,171243,186002,195419,181069,222220,275717,336255,367261,416902,408550,440982,435359,468290,293930],"unmapped":[],"unpriced":[],"usd":{"China":[null,null,null,2507.41,9205.69,8985.01,11412.39,15956.51,14338.19,17620.99,21699.2,10599.93,29273.69,12477.96,12942.83,13931.16,18912.2,18662.34,19811.6,21666.97,28880.66,39700.89,34996.68,43262.54,45247.19,38735.64,59302.55,51088.51,58475.08,58428.96,77900.79,59262.76,62333.33,60048.14,50398.48,31509.83],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"West":[null,null,null,1504.8,4497.17,6567.01,6523.92,11618.37,6784.16,6631.25,73449.67,234585.22,172336.03,149658.95,96709.39,81199.84,82750.81,61331.04,76119.25,75443.49,49516.36,19467.23,18729.29,17271.77,21509.12,24258.59,17521.09,25789.5,33434.43,39374.32,36085.07,43391.07,48212.27,45842.63,55669.59,36714.14]},"weeks":["2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23"]};
+  const __VD = {"cov":[null,null,null,0.9847,0.9046,0.8907,0.8539,0.8664,0.8439,0.8468,0.8869,0.9469,0.9508,0.9218,0.9014,0.9096,0.9171,0.8055,0.8835,0.8127,0.6817,0.8078,0.7036,0.7172,0.7302,0.7196,0.7022,0.7212,0.732,0.7561,0.79,0.7417,0.7268,0.712,0.7206,0.7483],"hrs":{"China":[null,null,null,11.351,46.275,48.116,65.09,87.855,79.852,92.581,117.138,65.394,145.294,78.926,79.896,80.249,97.697,116.229,121.874,145.691,194.155,232.119,234.512,279.38,281.184,243.115,329.197,311.987,348.024,368.187,572.023,385.156,407.379,377.654,373.136,226.98],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.329,0.698,1.435,0.488,0.164,0.0,0.0,0.0,0.0,15.796,23.212,21.871,21.628,15.959],"West":[null,null,null,1.237,5.908,11.58,32.41,40.246,33.935,35.453,105.806,319.434,308.03,240.736,156.392,145.617,153.216,132.054,171.594,184.077,141.863,96.649,112.909,108.825,133.245,130.296,129.884,240.961,329.722,378.596,362.956,403.667,429.048,454.166,535.178,340.404]},"idc":{"llm_pct":47.0,"period":"H1 2026","rev_rmb_b":10.63,"url":"https://www.idc.com/resource-center/blog/%E4%B8%AD%E5%9B%BDmaas%E5%B8%82%E5%9C%BA%E5%AE%9E%E7%8E%B0%E8%BF%919%E5%80%8D%E5%A2%9E%E9%95%BF-%E9%AB%98%E5%A2%9E%E9%80%9F%E4%B8%8B%E5%8E%82%E5%95%86%E5%8A%A0%E9%80%9F%E6%B6%8C/","video_pct":32.7,"yoy_pct":889.4},"makers":{"China":["alibaba","bytedance","kwaivgi","minimax"],"Unknown":["tbc"],"West":["black-forest-labs","google","heygen","openai","runway","x-ai"]},"min_req":10000,"oth_hrs":[null,null,null,0.0,0.0188,0.0649,0.0389,0.0439,0.0476,0.0522,0.0457,0.0177,0.0183,0.0388,0.0475,0.0433,0.052,0.1055,0.0902,0.1312,0.2069,0.1922,0.241,0.2395,0.2698,0.2804,0.2978,0.2788,0.268,0.2439,0.21,0.2583,0.2732,0.288,0.2794,0.2517],"oth_req":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,1724,1345,1272,3414,1201],"partial":["2026-11-23"],"partial_frac":0.6,"price_asof":"2026-11-27","pulled":"2026-11-27","req":{"China":[480,837,2493,13997,21064,22030,34434,47998,34798,50713,53594,34632,60526,39954,41027,42785,52517,58721,57589,68884,88759,102190,104194,122531,119954,108633,144341,149173,164520,167943,228349,189631,199735,187919,179329,108835],"Unknown":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,152,336,681,240,85,0,0,0,0,9175,13816,12897,11919,8700],"West":[391,472,1770,1890,3332,6636,24758,30040,22661,21846,56585,169515,166563,130088,88106,85921,91004,78797,101379,105915,84462,54022,66897,63135,74784,72196,77794,126544,171735,199318,188553,209744,227431,234543,277042,176395]},"total_req":[871,1309,4263,15887,24396,28666,59192,78038,57459,72559,110179,204147,227089,170042,129133,128706,143521,137518,158968,174799,173221,156212,171243,186002,195419,181069,222220,275717,336255,367261,416902,408550,440982,435359,468290,293930],"unmapped":[],"unpriced":[],"usd":{"China":[null,null,null,2507.41,9205.69,8985.01,11412.39,15956.51,14338.19,17620.99,21699.2,10599.93,29273.69,12477.96,12942.83,13931.16,18912.2,18662.34,19811.6,21666.97,28880.66,39700.89,34996.68,43262.54,45247.19,38735.64,59302.55,51088.51,58475.08,58428.96,77900.79,59262.76,62333.33,60048.14,50398.48,31509.83],"Unknown":[null,null,null,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"West":[null,null,null,1504.8,4497.17,6567.01,6523.92,11618.37,6784.16,6631.25,73449.67,234585.22,172336.03,149658.95,96709.39,81199.84,82750.81,61331.04,76119.25,75443.49,49516.36,19467.23,18729.29,17271.77,21509.12,24258.59,17521.09,25789.5,33434.43,39374.32,36085.07,43391.07,48212.27,45842.63,55669.59,36714.14]},"weeks":["2026-03-23","2026-03-30","2026-04-06","2026-04-13","2026-04-20","2026-04-27","2026-05-04","2026-05-11","2026-05-18","2026-05-25","2026-06-01","2026-06-08","2026-06-15","2026-06-22","2026-06-29","2026-07-06","2026-07-13","2026-07-20","2026-07-27","2026-08-03","2026-08-10","2026-08-17","2026-08-24","2026-08-31","2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23"]};
   var panel=document.getElementById('video');
   if(!__VD||!__VD.weeks||!__VD.weeks.length){ if(panel) panel.style.display='none'; return; }
   var MONO="'IBM Plex Mono',Menlo,Consolas,monospace", SANS="'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
@@ -345,6 +348,25 @@ __chartsReady(function(){        /* echarts is inlined at the END of <body> */
    }
    setH('vd_lead',lead);
    set('vd_sub','Weekly share of AI video generation on OpenRouter by where the model maker is based: West (blue), China (red), unknown (grey: makers we could not place, and the Others bucket OpenRouter publishes). Weeks end on Sunday.');
+  })();
+
+  (function(){
+   var X=__VD.idc, el=document.getElementById('vd_wide'); if(!el||!X) return;
+   var f1=function(x){return x.toFixed(1);}, f2=function(x){return x<1? x.toFixed(2) : x.toFixed(1);};
+   var t='<b>Video is a third of China\'s paid cloud model market.</b> Sales of models as a pay-per-use cloud service in China were <b>RMB '+f1(X.rev_rmb_b)+'B</b> in '+X.period+
+     ' (up '+Math.round(X.yoy_pct)+'% on a year earlier). Video generation models took <b>'+f1(X.video_pct)+'%</b> of that and language models '+f1(X.llm_pct)+'% (IDC).';
+   if(typeof D!=='undefined'&&D.val_current&&D.weeks){
+    var w=W[last], j=D.weeks.indexOf(w), pw={}; (D.partialWeeks||[]).forEach(function(x){pw[x]=1;});
+    var u=__VD.usd, V=D.val_current;
+    if(j>=0&&!pw[w]&&u.West[last]!=null&&u.China[last]!=null){
+     var vw=+u.West[last], vc=+u.China[last], vu=+(u.Unknown[last]||0), tw=+V.Western[j], tc=+V.Chinese[j], to=+V.Other[j];
+     var all=100*(vw+vc+vu)/(vw+vc+vu+tw+tc+to), sw=100*vw/(vw+tw), sc=100*vc/(vc+tc);
+     if(isFinite(all)&&isFinite(sw)&&isFinite(sc))
+      t+=' On OpenRouter, video was about <b>'+f2(all)+'%</b> of model dollars in the week ending '+dmy(endMs(w),true)+
+         ': '+f2(sc)+'% for Chinese makers and '+f2(sw)+'% for Western ones (our estimate from priced video hours, so a floor).';
+    }
+   }
+   setH('vd_wide',t);
   })();
 
   var mode='req';
