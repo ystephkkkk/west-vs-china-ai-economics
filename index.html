@@ -8525,7 +8525,7 @@ __chartsReady( function(){
   Index scores by Artificial Analysis with OpenRouter realized prices, via <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter rankings</a>,
   as of <span id="aa_asof4"></span> &middot; Panels 2b&ndash;2c: <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>
   (artificialanalysis.ai), manual snapshot <span id="aa_c2b_srcdate"></span>, Intelligence Index <span id="aa_c2b_srcver"></span> &middot; Panels 7&ndash;9: <a href="https://artificialanalysis.ai/trends" target="_blank" rel="noopener">Artificial Analysis</a>
-  (artificialanalysis.ai/trends), chart as plotted on <span id="aa_t_srcdate"></span>, <span id="aa_t_srcver"></span> &middot; Panel 10, &ldquo;Since 2024&rdquo;: <a href="https://artificialanalysis.ai/trends" target="_blank" rel="noopener">Artificial Analysis</a>
+  (artificialanalysis.ai/trends), chart as plotted on <span id="aa_t_srcdate"></span>, <span id="aa_t_srcver"></span> &middot; Panel 10, &ldquo;Longer history&rdquo;: <a href="https://artificialanalysis.ai/trends" target="_blank" rel="noopener">Artificial Analysis</a>
   (artificialanalysis.ai/trends), manual sweep <span id="aa_lg_src1"></span>, <span id="aa_lg_src2"></span>; &ldquo;Weekly&rdquo;: Intelligence Index scores by Artificial Analysis, via <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter rankings</a>, snapshots <span id="aa_rk_src1"></span> to <span id="aa_rk_src2"></span></p>
 </section>
 <script>
@@ -11161,10 +11161,10 @@ __chartsReady( function(){
     .sort(function(a,b){return (bl[a]===bl[b]?0:(bl[a]==='West'?-1:1))||mn[a]-mn[b]||(a<b?-1:1);});
   var COL={}, DSH={}, wi=0, ci=0; PROV.forEach(function(p){if(bl[p]==='West'){COL[p]=WP[wi++%WP.length]; DSH[p]='solid';} else {COL[p]=CP[ci%CP.length]; DSH[p]=CDASH[ci%CDASH.length]; ci++;}});
   if(AA_LG) AA_LG.labs.forEach(function(x){if(COL[x.p]) return; if(x.bl==='West'){COL[x.p]=WP[wi++%WP.length]; DSH[x.p]='solid';} else {COL[x.p]=CP[ci%CP.length]; DSH[x.p]=CDASH[ci%CDASH.length]; ci++;}});
-  var on={West:true,China:true}, onP={}, view=AA_LG?'long':'weekly';
+  var on={West:true,China:true}, onP={}, view='weekly';
   function vis(id,v){var e=document.getElementById(id); if(e) e.style.display=v?'':'none';}
   function chips(){
-   put('aa_rk_view',(AA_LG?[['long','Since 2024, by release']]:[]).concat([['weekly','Weekly snapshots, since Jul 2026']]).map(function(x){
+   put('aa_rk_view',[['weekly','Weekly snapshots, since Jul 2026']].concat(AA_LG?[['long','Longer history, since 2024']]:[]).map(function(x){
     return '<button type="button" data-v="'+x[0]+'" class="'+(view===x[0]?'on':'')+'" aria-pressed="'+(view===x[0]?'true':'false')+'">'+x[1]+'</button>';}).join(''));
    var L=view==='long'; vis('aa_rk_sub',!L); vis('aa_rk_readrow',!L); vis('aa_rk_defrow',!L);
    vis('aa_lg_sub',L); vis('aa_lg_readrow',L); vis('aa_lg_defrow',L);
