@@ -992,6 +992,205 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
 </script>
 
 
+ 
+<style>
+ #segshare .sgrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 22px;margin-top:2px}
+ #segshare .sgcol{min-width:0;display:flex;flex-direction:column}
+ #segshare .sgsub{font-family:var(--mono);font-size:11.5px;color:var(--ink);font-weight:600;margin:6px 2px 2px}
+ #segshare .sgsub small{font-weight:400;color:var(--dim);margin-left:6px}
+ #segshare .sgkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono);font-size:11px;color:var(--dim);margin:2px 2px 0}
+ #segshare .sgkey i{display:inline-block;width:18px;border-top:3px solid #1f63d6;margin-right:5px;vertical-align:middle}
+ #segshare .sgkey i.d{border-top-style:dashed;border-top-width:2px}
+ #segshare .sgkey i.r{border-top:1px dotted #8d8676;border-top-width:2px}
+ #segshare .note b{color:var(--ink)}
+ #segshare .note span.sgl{display:block}
+ #segshare .note span.sgl + span.sgl{margin-top:6px}
+ #segshare table.sgt{width:100%;border-collapse:collapse;margin:8px 0 2px;font-size:12.5px}
+ #segshare table.sgt th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:5px 10px 5px 0;border-bottom:2px solid var(--line);vertical-align:bottom}
+ #segshare table.sgt td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:top}
+ #segshare table.sgt td:first-child{font-weight:600;color:var(--ink)}
+ #segshare table.sgt td small{display:block;font-size:10.5px;color:var(--dim)}
+ #segshare details.sgdet{margin-top:6px}
+ #segshare details.sgdet>summary{cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--dim);padding:3px 0;list-style:revert}
+ #segshare details.sgdet .note{margin-top:6px}
+ #segshare .sgsrc{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin:8px 2px 0;letter-spacing:.01em}
+ #segshare .sgsrc a{color:inherit}
+ @media(max-width:560px){
+  #segshare .sgrow{grid-template-columns:minmax(0,1fr)}
+  #segshare table.sgt thead{display:none}
+  #segshare table.sgt tr{display:block;padding:6px 0;border-bottom:1px solid var(--line)}
+  #segshare table.sgt td{display:flex;justify-content:flex-start;align-items:baseline;gap:8px;border:0;padding:2px 0}
+  #segshare table.sgt td::before{content:attr(data-l);flex:0 0 8.5em;text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--dim)}
+  #segshare table.sgt td:first-child{display:block;text-align:left;font-size:13px}
+  #segshare table.sgt td:first-child::before{content:none}
+  #segshare table.sgt td small{display:inline;margin-left:auto;text-align:right}
+ }
+</style>
+<div class="panel reveal" id="segshare" style="animation-delay:.65s">
+ <div class="phead">
+  <div class="ptitle"><span id="sg_head"></span><small id="sg_sub"></small></div>
+ </div>
+ <div class="sgkey" id="sg_key"></div>
+ <div class="sgrow">
+  <div class="sgcol">
+   <div class="sgsub" id="sg_sub1"></div>
+   <div id="sg_c1" class="chart short"></div>
+  </div>
+  <div class="sgcol">
+   <div class="sgsub" id="sg_sub2"></div>
+   <div id="sg_c2" class="chart short"></div>
+  </div>
+ </div>
+ <p class="note" id="sg_read"></p>
+ <div id="sg_tbl"></div>
+ <details class="sgdet"><summary>Definitions</summary><p class="note" id="sg_def"></p></details>
+ <p class="sgsrc" id="sg_src"></p>
+</div>
+<script>
+var SEG_SHARE = {"set":"30-day per-model captures on OpenRouter, priced rows, free variants dropped; West = Anthropic, OpenAI and Google; China = every Chinese lab we map; segments by each lab's product-line role, not by price; our estimate (tokens x list price)","segs":["Frontier","Mid","Economy"],"meta":{"lfl":["stepfun","tencent"],"skip":["2026-11-22"],"small_b":35.0,"min_score_tok_pct":0.05,"unm_name_pct":0.1,"unm_fail_total_pct":1.0,"unm_fail_one_pct":0.5,"drift_econ_min":0.5,"drift_role_max":0.3,"drift_min_tok_pct":0.1},"cols":["window_end","coverage_pct","unmapped_pct","unmapped_top_pct","unmapped_top_slug","Frontier_all","Frontier_W_tok","Frontier_W_usd","Frontier_CN_px_pct","Frontier_W_tok_exLFL","Frontier_top_model","Frontier_top_pct","Mid_all","Mid_W_tok","Mid_W_usd","Mid_CN_px_pct","Mid_W_tok_exLFL","Mid_top_model","Mid_top_pct","Economy_all","Economy_W_tok","Economy_W_usd","Economy_CN_px_pct","Economy_W_tok_exLFL","Economy_top_model","Economy_top_pct","Economy_W_T","Economy_CN_T","aa_snap","aa_index","West_best_model","West_best_score","China_best_model","China_best_score","F_CN_score_pct"],"rows":[["2026-06-15",90.5,0.01,0.0,"openai/gpt-chat-latest-20260505",41.4,34.0,88.5,6.7,44.6,"tencent/hy3-preview-20260421",23.7,18.5,34.3,89.0,6.4,34.3,"anthropic/claude-4.6-sonnet-20260217",30.7,30.6,53.9,87.3,17.0,57.4,"deepseek/deepseek-v4-flash-20260423",35.8,23.596,20.16,null,null,null,null,null,null,null],["2026-06-28",90.4,0.0,0.0,"openai/gpt-chat-latest-20260505",44.1,31.8,87.4,6.7,39.5,"tencent/hy3-preview-20260421",19.5,18.3,26.0,86.4,5.5,26.0,"xiaomi/mimo-v2.5-20260422",47.3,27.9,49.6,83.9,18.8,54.3,"deepseek/deepseek-v4-flash-20260423",38.3,23.871,24.235,null,null,null,null,null,null,null],["2026-06-30",90.5,0.0,0.0,"openai/gpt-chat-latest-20260505",44.6,31.6,87.3,6.7,39.1,"minimax/minimax-m3-20260531",19.6,18.0,26.1,86.6,5.5,26.1,"xiaomi/mimo-v2.5-20260422",48.1,27.9,48.9,83.4,19.0,53.7,"deepseek/deepseek-v4-flash-20260423",38.6,24.239,25.36,null,null,null,null,null,null,null],["2026-07-12",92.8,0.0,0.0,"openai/gpt-chat-latest-20260505",46.1,32.8,87.7,6.8,37.8,"minimax/minimax-m3-20260531",20.0,18.4,23.6,85.1,5.4,23.6,"xiaomi/mimo-v2.5-20260422",57.6,28.3,45.8,80.1,21.0,51.1,"deepseek/deepseek-v4-flash-20260423",40.5,24.136,28.541,null,null,null,null,null,null,null],["2026-07-19",93.9,0.0,0.0,"openai/gpt-chat-latest-20260505",44.6,33.7,88.2,6.8,37.2,"minimax/minimax-m3-20260531",19.9,20.8,22.0,84.0,5.4,22.0,"xiaomi/mimo-v2.5-20260422",63.8,28.5,45.6,79.1,22.2,50.6,"deepseek/deepseek-v4-flash-20260423",40.9,24.549,29.302,null,null,null,null,null,null,null],["2026-07-26",95.3,0.0,0.0,"openai/gpt-chat-latest-20260505",43.2,31.5,86.8,7.0,35.0,"minimax/minimax-m3-20260531",17.7,23.1,20.2,82.5,5.4,20.2,"xiaomi/mimo-v2.5-20260422",68.6,29.0,45.0,77.6,23.6,50.2,"deepseek/deepseek-v4-flash-20260423",41.2,25.769,31.454,"2026-07-20","version not captured (before 8 Sep)","anthropic/claude-5-fable-20260609",59.9,"moonshotai/kimi-k3-20260715",57.1,95.3],["2026-07-30",96.0,0.0,0.0,"openai/gpt-chat-latest-20260505",42.6,30.0,85.7,7.1,33.6,"minimax/minimax-m3-20260531",16.4,23.6,20.6,82.7,5.4,20.6,"xiaomi/mimo-v2.5-20260422",69.0,29.8,44.5,76.9,24.1,49.5,"deepseek/deepseek-v4-flash-20260423",41.9,27.012,33.675,"2026-07-27","version not captured (before 8 Sep)","anthropic/claude-opus-5-20260723",60.7,"moonshotai/kimi-k3-20260715",57.1,94.1],["2026-08-16",96.0,0.0,0.0,"openai/gpt-chat-latest-20260505",38.2,20.4,79.1,6.8,28.5,"tencent/hy3-20260706",28.3,17.9,25.5,85.3,5.9,25.5,"xiaomi/mimo-v2.5-20260422",64.1,39.9,43.9,79.7,19.9,46.7,"deepseek/deepseek-v4-flash-20260423",26.0,43.424,55.49,"2026-08-11","version not captured (before 8 Sep)","anthropic/claude-opus-5-20260723",63.1,"moonshotai/kimi-k3-20260715",59.7,94.6],["2026-09-06",88.8,0.0,0.0,"openai/gpt-chat-latest-20260505",32.3,18.4,71.4,9.1,31.3,"tencent/hy3-20260706",26.4,11.5,28.4,86.3,6.3,28.4,"xiaomi/mimo-v2.5-20260422",61.4,45.1,42.0,82.1,15.8,42.7,"deepseek/deepseek-v4-flash-20260731",29.7,70.811,97.775,"2026-08-17","version not captured (before 8 Sep)","anthropic/claude-opus-5-20260723",63.1,"moonshotai/kimi-k3-20260715",59.7,94.6],["2026-09-07",89.0,0.0,0.0,"openai/gpt-chat-latest-20260505",32.4,18.3,70.5,9.4,31.5,"tencent/hy3-20260706",24.8,11.3,28.7,86.5,6.3,28.7,"xiaomi/mimo-v2.5-20260422",61.2,45.2,42.3,82.3,15.7,42.9,"deepseek/deepseek-v4-flash-20260731",29.1,73.272,99.976,"2026-08-17","version not captured (before 8 Sep)","anthropic/claude-opus-5-20260723",63.1,"moonshotai/kimi-k3-20260715",59.7,94.6],["2026-09-14",89.4,0.0,0.0,"openai/gpt-chat-latest-20260505",30.6,17.5,65.8,11.0,32.4,"tencent/hy4-preview-20260827",27.5,11.0,25.8,85.0,6.1,25.8,"xiaomi/mimo-v2.5-20260422",65.1,47.8,42.6,82.7,15.5,42.9,"deepseek/deepseek-v4-flash-20260731",24.8,87.601,118.266,"2026-09-08","version not captured (8 Sep to 27 Sep)","anthropic/claude-fable-5.1-20260831",53.4,"z-ai/glm-5.3-20260816",44.9,84.1],["2026-09-27",91.5,0.0,0.0,"openai/gpt-chat-latest-20260505",29.7,17.8,65.0,11.7,35.6,"tencent/hy4-preview-20260827",38.5,7.5,31.9,87.8,6.5,31.9,"xiaomi/mimo-v2.5-20260422",56.8,54.3,35.1,77.1,16.0,35.1,"z-ai/glm-5.3-flash-20260826",21.5,93.895,173.985,"2026-09-15","version not captured (8 Sep to 27 Sep)","anthropic/claude-fable-5.1-20260831",53.4,"z-ai/glm-5.3-20260816",44.9,84.1],["2026-09-28",90.7,0.0,0.0,"openai/gpt-chat-latest-20260505",29.1,18.3,65.7,11.7,36.1,"tencent/hy4-preview-20260827",38.2,7.3,32.4,88.0,6.5,32.4,"xiaomi/mimo-v2.5-20260422",56.1,54.3,34.8,76.7,16.2,34.8,"z-ai/glm-5.3-flash-20260826",21.0,95.147,178.572,"2026-09-28","v4.3.2","anthropic/claude-opus-5.5-20260921",57.6,"xiaomi/mimo-v2.6-pro-20260921",46.3,80.4],["2026-10-05",84.1,0.0,0.0,"openai/gpt-chat-latest-20260505",24.9,22.2,70.6,11.9,39.9,"tencent/hy4-preview-20260827",34.6,6.2,33.1,88.0,6.8,33.1,"xiaomi/mimo-v2.5-20260422",54.7,53.1,30.9,72.4,17.1,31.0,"deepseek/deepseek-v4.1-flash-20260910",24.2,92.364,206.246,"2026-09-29","v4.3.2","anthropic/claude-opus-5.5-20260921",57.6,"xiaomi/mimo-v2.6-pro-20260921",46.3,80.4],["2026-10-25",85.7,0.0,0.0,"openai/gpt-chat-latest-20260505",25.9,29.3,74.0,14.5,48.3,"tencent/hy4-preview-20260827",19.1,3.2,69.6,95.0,12.0,69.6,"anthropic/claude-sonnet-5.5-20260928",38.1,56.6,21.8,59.9,18.7,21.9,"deepseek/deepseek-v4.1-flash-20260910",32.5,82.988,297.007,"2026-10-23","v4.3.2","anthropic/claude-opus-5.5-20260921",57.6,"moonshotai/kimi-k3.1-pro-20261023",55.1,95.7],["2026-11-01",90.5,0.0,0.0,"openai/gpt-chat-latest-20260505",27.1,29.3,72.3,15.9,49.5,"tencent/hy4-preview-20260827",18.7,3.1,76.4,95.9,13.8,76.4,"anthropic/claude-sonnet-5.5-20260928",46.2,60.3,20.2,56.8,19.3,20.3,"deepseek/deepseek-v4.1-flash-20260910",26.9,85.807,338.733,"2026-10-26","v4.3.2","anthropic/claude-opus-5.5-20260921",57.6,"moonshotai/kimi-k3.1-pro-20261023",55.1,95.7],["2026-11-15",91.5,0.01,0.0,"google/gemini-decision-1-20261111",26.4,29.4,76.1,13.1,51.5,"tencent/hy4-20261104",14.9,2.8,83.9,96.7,17.9,83.9,"anthropic/claude-sonnet-5.5-20260928",47.6,62.3,18.0,51.5,20.7,18.0,"deepseek/deepseek-v4.1-flash-20261017",40.9,88.325,402.311,"2026-11-02","v5.0","anthropic/claude-opus-5.5-20260921",58.4,"moonshotai/kimi-k3.1-pro-20261023",46.0,78.8],["2026-11-29",92.0,0.02,0.02,"google/gemini-decision-1-20261111",16.1,49.4,91.1,9.5,53.1,"anthropic/claude-opus-5.5-20260921",21.5,2.8,86.4,96.9,20.7,86.4,"anthropic/claude-sonnet-5.5-20260928",46.1,73.2,14.0,45.6,19.4,15.1,"deepseek/deepseek-v4.1-flash-20261017",48.5,84.631,520.714,"2026-11-23","v5.0.1","anthropic/claude-fable-5.2-20261109",64.6,"moonshotai/kimi-k3.1-pro-20261023",46.5,72.0]],"unmapped":[],"drift":[]};
+__chartsReady(function(){        // echarts is inlined at the END of <body>
+ if(typeof echarts==='undefined') return;
+ (function(){
+  const S=SEG_SHARE, panel=document.getElementById('segshare');
+  if(!S||!Array.isArray(S.rows)||!S.rows.length||!S.cols||!S.segs||S.segs.length<3){if(panel)panel.style.display='none';return;}
+  const MONO="'IBM Plex Mono',Menlo,Consolas,monospace", SANS="'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  const C={ink:'#181a1f',dim:'#6a7180',line:'#e7e1d6',grid:'#efe9dd',ax:'#8d8676',w:'#1f63d6',ref:'#8d8676'};
+  const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const dmy=s=>(+s.slice(8,10))+' '+MONS[+s.slice(5,7)-1]+' '+s.slice(0,4);
+  const loc=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)).getTime();
+  const DAY=86400000;
+  const p1=v=>v==null?'n/a':v.toFixed(1)+'%';
+  const T1=v=>v==null?'n/a':v.toFixed(1)+'T';
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  const Dv=(st,inner)=>'<div style="'+st+'">'+inner+'</div>';
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const setH=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v;};
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const TIPWRAP='white-space:normal;max-width:min(320px,calc(100vw - 32px));';
+  const IX={}; S.cols.forEach((k,i)=>{IX[k]=i;});
+  const R=S.rows, n=R.length, M=S.meta||{};
+  const g=(r,k)=>(IX[k]==null?null:r[IX[k]]);
+  const latest=R[n-1], date=r=>g(r,'window_end');
+  const target=loc(date(latest))-28*DAY;
+  let prev=null, bd=Infinity;
+  for(let i=0;i<n-1;i++){const d=Math.abs(loc(date(R[i]))-target); if(d<bd){bd=d;prev=R[i];}}
+  if(bd>7*DAY) prev=null;
+  const FR=S.segs[0], MID=S.segs[1], EC=S.segs[2];
+  const short=s=>s?String(s).split('/').pop().replace(/-\d{8}$/,''):'n/a';
+  const lab=s=>s?String(s).split('/')[0]:'';
+  const LFN={stepfun:'StepFun',tencent:'Tencent'}, LFL=(M.lfl||[]).map(function(k){return LFN[k]||k;}).join(' and ');
+
+  set('sg_head','West vs China within each segment');
+  set('sg_sub','West share of each segment, by tokens and by list dollars, per 30-day capture on this venue. Segments follow each lab\'s own product line. Our arithmetic.');
+  set('sg_sub1',FR+' ');
+  set('sg_sub2',EC+' ');
+  const subSmall=(id,seg)=>{const e=document.getElementById(id);if(!e)return;
+   const sm=document.createElement('small'); sm.textContent=p1(g(latest,seg+'_all'))+' of all tokens in the month to '+dmy(date(latest)); e.appendChild(sm);};
+  subSmall('sg_sub1',FR); subSmall('sg_sub2',EC);
+  setH('sg_key','<span><i></i>West share of tokens</span><span><i class="d"></i>West share of list dollars</span><span><i class="r"></i>Even split</span>');
+  setH('sg_src','Source: OpenRouter public rankings and model catalog list prices; Intelligence Index scores from <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>, relayed by OpenRouter\'s benchmarks feed. Our arithmetic.');
+
+  const mv=(a,b)=>(a==null||b==null)?'':(Math.round(10*a)===Math.round(10*b)?' (unchanged from four weeks earlier)':' (four weeks earlier '+p1(b)+')');
+  const L=[];
+  const shareLine=seg=>{
+   const t=g(latest,seg+'_W_tok'), u=g(latest,seg+'_W_usd');
+   return '<b>'+seg+'.</b> West holds '+p1(t)+' of segment tokens'+(prev?mv(t,g(prev,seg+'_W_tok')):'')+' and '+p1(u)+' of list dollars'+(prev?mv(u,g(prev,seg+'_W_usd')):'')+' in the month to '+dmy(date(latest))+'.';
+  };
+  let l1=shareLine(FR);
+  const ex=g(latest,FR+'_W_tok_exLFL');
+  if(ex!=null) l1+=' With '+LFL+' left out of China, the '+FR+' West share of tokens is '+p1(ex)+(prev&&g(prev,FR+'_W_tok_exLFL')!=null?' (four weeks earlier '+p1(g(prev,FR+'_W_tok_exLFL'))+')':'')+'.';
+  L.push(l1);
+  const px=g(latest,FR+'_CN_px_pct'), sc=g(latest,'F_CN_score_pct');
+  let l2='<b>'+FR+' price and score.</b> China\'s blended list price per 1M tokens is '+p1(px)+' of West\'s'+(prev?mv(px,g(prev,FR+'_CN_px_pct')):'')+'.';
+  if(sc!=null){
+   l2+=' China\'s best '+FR+' model scores '+p1(sc)+' of West\'s best on the Artificial Analysis Intelligence Index '+(g(latest,'aa_index')||'')+', snapshot of '+dmy(g(latest,'aa_snap'))
+    +' ('+short(g(latest,'China_best_model'))+' '+g(latest,'China_best_score').toFixed(1)+' against '+short(g(latest,'West_best_model'))+' '+g(latest,'West_best_score').toFixed(1)+')';
+   if(prev&&g(prev,'F_CN_score_pct')!=null){
+    const same=g(prev,'aa_index')===g(latest,'aa_index');
+    l2+=same?'; four weeks earlier '+p1(g(prev,'F_CN_score_pct'))+' on the same Index version'
+     :'; four weeks earlier '+p1(g(prev,'F_CN_score_pct'))+' on Index '+(g(prev,'aa_index')||'')+', a different version, so the two readings do not compare';
+   }
+   l2+='.';
+  }
+  L.push(l2);
+  const ew=g(latest,'Economy_W_T'), ec=g(latest,'Economy_CN_T');
+  let l3='<b>'+EC+' volume.</b> West '+T1(ew)+' tokens, China '+T1(ec)+' tokens in the month';
+  if(prev&&g(prev,'Economy_W_T')!=null) l3+=' (four weeks earlier West '+T1(g(prev,'Economy_W_T'))+', China '+T1(g(prev,'Economy_CN_T'))+')';
+  l3+='. China\'s blended list price is '+p1(g(latest,EC+'_CN_px_pct'))+' of West\'s'+(prev?mv(g(latest,EC+'_CN_px_pct'),g(prev,EC+'_CN_px_pct')):'')+'.';
+  L.push(l3);
+  const topLine=seg=>seg+' '+short(g(latest,seg+'_top_model'))+' '+p1(g(latest,seg+'_top_pct'));
+  L.push('<b>Largest single model</b> as a share of its segment\'s tokens: '+topLine(FR)+'; '+topLine(MID)+'; '+topLine(EC)+'.');
+  setH('sg_read',L.map((t,i)=>'<span class="sgl">'+(i?'':'<b>Read.</b> ')+t+'</span>').join(''));
+
+  const rowT=seg=>{
+   const f=k=>g(latest,seg+k), pv=k=>prev?g(prev,seg+k):null;
+   const sm=k=>pv(k)==null?'':'<small>four weeks earlier '+p1(pv(k))+'</small>';
+   return '<tr><td>'+seg+'</td>'
+    +'<td data-l="West, tokens">'+p1(f('_W_tok'))+sm('_W_tok')+'</td>'
+    +'<td data-l="West, list $">'+p1(f('_W_usd'))+sm('_W_usd')+'</td>'
+    +'<td data-l="China price, % of West">'+p1(f('_CN_px_pct'))+sm('_CN_px_pct')+'</td>'
+    +'<td data-l="Share of all tokens">'+p1(f('_all'))+sm('_all')+'</td>'
+    +'<td data-l="Largest model">'+esc(short(f('_top_model')))+'<small>'+p1(f('_top_pct'))+' of the segment</small></td></tr>';
+  };
+  setH('sg_tbl','<table class="sgt"><thead><tr><th>Segment, month to '+dmy(date(latest))+'</th><th>West share, tokens</th><th>West share, list $</th><th>China price, % of West</th><th>Segment, % of all tokens</th><th>Largest model</th></tr></thead><tbody>'
+   +S.segs.map(rowT).join('')+'</tbody></table>');
+
+  const DF=[];
+  DF.push('<b>Segments follow each lab\'s own lineup, not price.</b> A model is filed by the role its lab gives the line. A cheap flagship stays '+FR+' and a dear small model stays '+EC+'.');
+  DF.push('<b>'+FR+'.</b> Each lab\'s flagship line: Anthropic Opus and Fable; OpenAI Sol, Astra and the earlier GPT-5 flagships and codex lines; Google Pro, Argon, Carbon and Neon; for China the lab\'s main line from our flagship-line map, which files Tencent\'s Hy3 and later as '+FR+'.');
+  DF.push('<b>'+EC+'.</b> Each lab\'s cheap high-volume line: Anthropic Haiku; OpenAI Luna (Luna Pro included) and the mini, nano and open gpt-oss lines; Google Flash, Flash-Lite and Gemma; every Chinese flash line, the lite, mini and tiny lines and open models of up to '+M.small_b+'B parameters.');
+  DF.push('<b>'+MID+'.</b> Every other mapped chat model: Sonnet, Terra, Hydrogen and the Chinese full-size lines that are neither flash nor flagship. '+MID+' appears in the table and nowhere else.');
+  DF.push('<b>Blocs and shares.</b> West is Anthropic, OpenAI and Google, priced rows. China is every Chinese lab we map, '+LFL+' included. Share is West over West plus China inside a segment, by tokens and by list dollars (tokens times the list price on the capture\'s catalog). Free variants are dropped, and the capture ending '+(M.skip||[]).map(dmy).join(', ')+' is left out because it was half priced. Labs outside both blocs sit outside every segment.');
+  DF.push('<b>Prices and scores.</b> China\'s blended price is dollars over tokens for the segment, never an input price alone. Best-model scores come from one Intelligence Index snapshot, the latest one on or before the capture date, with the Index version named; a model needs at least '+M.min_score_tok_pct+'% of the capture\'s tokens to count as that bloc\'s best.');
+  DF.push('<b>Coverage and unmapped.</b> The three segments hold '+p1(g(latest,'coverage_pct'))+' of all tokens in the latest month; the rest is free, unpriced, non-chat or from labs outside both blocs. Models of a mapped lab that no rule files are unmapped: '+p1(g(latest,'unmapped_pct'))+' of tokens now, largest '+esc(short(g(latest,'unmapped_top_slug')))+' at '+p1(g(latest,'unmapped_top_pct'))
+   +'. The data check stops when unmapped models pass '+M.unm_fail_total_pct+'% of a capture\'s tokens or one passes '+M.unm_fail_one_pct+'%, and names every unmapped model above '+M.unm_name_pct+'%'+(S.unmapped&&S.unmapped.length?': '+S.unmapped.map(u=>esc(u[0])+' ('+p1(u[2])+', price suggests '+esc(u[1])+')').join('; '):'; none now')+'.');
+  DF.push('<b>Drift alarm.</b> Each row\'s blended price is set against its own lab\'s '+FR+' line. An '+EC+' row at or above '+M.drift_econ_min+'x that line, or a '+FR+' or '+MID+' row below '+M.drift_role_max+'x, is listed as a warning when it holds at least '+M.drift_min_tok_pct+'% of tokens. It flags a filing to re-check and changes no share. Flagged now: '
+   +(S.drift&&S.drift.length?S.drift.map(d=>esc(d[0])+' filed '+esc(d[1])+' at '+d[2].toFixed(2)+'x, '+p1(d[3])+' of tokens').join('; '):'none')+'.');
+  DF.push('<b>Basis.</b> '+esc(S.set||'')+'. This venue is a small slice of global tokens, so the shares are a momentum signal and a floor for the West.');
+  setH('sg_def',DF.map((t,i)=>'<span style="display:block'+(i?';margin-top:8px':'')+'">'+t+'</span>').join(''));
+
+  const mk=(id,seg)=>{
+   const ch=echarts.init(document.getElementById(id));
+   const pts=k=>R.map((r,i)=>[date(r),g(r,seg+k),i]).filter(d=>d[1]!=null);
+   const tip=p=>{
+    if(!p||!p.length) return '';
+    const i=p[0].value[2], r=R[i];
+    const row=(lbl,val,solid)=>Dv('display:flex;justify-content:space-between;gap:20px','<span><span style="display:inline-block;margin-right:5px;width:14px;border-top:'+(solid?'3px solid ':'2px dashed ')+C.w+';vertical-align:middle"></span>'+lbl+'</span><b style="font-family:'+MONO+'">'+val+'</b>');
+    const sub=t=>Dv('color:'+C.dim+';font-family:'+MONO+';font-size:10.5px;line-height:1.45',t);
+    let h=Dv('font-family:'+MONO+';font-size:11px;margin-bottom:6px','Month to '+dmy(date(r)))
+     +row('West share of tokens',p1(g(r,seg+'_W_tok')),true)+row('West share of list $',p1(g(r,seg+'_W_usd')),false);
+    if(g(r,seg+'_W_tok_exLFL')!=null) h+=sub('Tokens without '+LFL+': '+p1(g(r,seg+'_W_tok_exLFL')));
+    h+=Dv('margin-top:6px',sub(seg+' is '+p1(g(r,seg+'_all'))+' of all tokens')+sub('Largest model: '+esc(short(g(r,seg+'_top_model')))+', '+p1(g(r,seg+'_top_pct'))+' of the segment'));
+    return h;
+   };
+   const draw=()=>{
+    const nar=ch.getWidth()<420;
+    const d0=new Date(loc(date(R[0]))), x0=new Date(d0.getFullYear(),d0.getMonth(),1).getTime();
+    const end=(lbl)=>({show:true,distance:6,formatter:q=>(q.value&&q.value[1]!=null)?((nar?'':lbl+' ')+Math.round(q.value[1])+'%'):'',color:C.ink,fontFamily:MONO,fontSize:nar?10.5:11,fontWeight:600});
+    ch.setOption({
+     grid:nar?{left:40,right:44,top:14,bottom:28}:{left:44,right:84,top:14,bottom:28},
+     tooltip:{trigger:'axis',confine:true,extraCssText:TIPWRAP,backgroundColor:'#fff',borderColor:C.line,borderWidth:1,padding:[10,12],textStyle:{color:C.ink,fontSize:12,fontFamily:SANS},
+      axisPointer:{type:'line',lineStyle:{color:'#c9cdd4'}},formatter:tip},
+     xAxis:{type:'time',min:x0,max:'dataMax',splitNumber:nar?3:5,axisLabel:{hideOverlap:true,fontSize:10.5,color:C.ax,fontFamily:MONO,
+      formatter:v=>{const d=new Date(v);return MONS[d.getMonth()]+(nar?'':' '+String(d.getFullYear()).slice(2));}},axisLine:{lineStyle:{color:'#d8d2c6'}},axisTick:{show:false}},
+     yAxis:{type:'value',min:0,max:100,interval:25,axisLabel:{fontSize:10.5,color:C.ax,fontFamily:MONO,formatter:'{value}%'},splitLine:{lineStyle:{color:C.grid}}},
+     series:[
+      {name:'tok',type:'line',data:pts('_W_tok'),symbol:'circle',symbolSize:nar?4:5,showSymbol:true,connectNulls:false,animation:false,emphasis:{focus:'none'},
+       lineStyle:{width:nar?2:2.4,color:C.w},itemStyle:{color:C.w},endLabel:end('tokens'),labelLayout:{moveOverlap:'shiftY'},
+       markLine:{silent:true,symbol:'none',animation:false,label:{show:false},lineStyle:{color:C.ref,type:'dotted',width:1.5},data:[{yAxis:50}]}},
+      {name:'usd',type:'line',data:pts('_W_usd'),symbol:'circle',symbolSize:nar?3:4,showSymbol:true,connectNulls:false,animation:false,emphasis:{focus:'none'},
+       lineStyle:{width:nar?1.8:2,color:C.w,type:'dashed'},itemStyle:{color:C.w},endLabel:end('list $'),labelLayout:{moveOverlap:'shiftY'}}
+     ]},true);
+   };
+   draw();
+   return {ch:ch,draw:draw};
+  };
+  const A=mk('sg_c1',FR), B=mk('sg_c2',EC);
+  window.addEventListener('resize',function(){A.ch.resize();B.ch.resize();A.draw();B.draw();});
+ })();
+});
+</script>
+
 
  <div class="panel reveal" style="animation-delay:.66s">
   <div class="phead">
