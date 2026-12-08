@@ -1665,6 +1665,8 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
    for(let i=0;i<nd-1;i++){const dd=Math.abs(loc(MD.dates[i])-tg); if(dd<bd2){bd2=dd;bi=i;}}
    return bd2>7*DAY?-1:bi;
   };
+  const LAB_MIN=8, LAB_MAX=5, LAB_RIGHT=140;      /* label rule: share of the segment at the newest capture, labels per chart, right margin of a wide chart */
+  const modShort=function(n){return String(n).replace(/^Claude /,'');};
   const mkM=function(id,seg){
    const ch=echarts.init(document.getElementById(id));
    const draw=function(){
@@ -1687,7 +1689,7 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
      lineStyle:{width:1.6,color:C.ink,type:'dashed'},itemStyle:{color:C.ink},tooltip:{show:false},emphasis:{disabled:true},
      endLabel:{show:true,distance:6,formatter:function(q){return (nar?'':'West ')+Math.round(q.value[1])+'%';},color:C.ink,fontFamily:MONO,fontSize:nar?10.5:11,fontWeight:600}});
     ch.setOption({
-     grid:nar?{left:40,right:44,top:14,bottom:46}:{left:44,right:84,top:14,bottom:46},
+     grid:nar?{left:40,right:46,top:14,bottom:46}:{left:44,right:LAB_RIGHT,top:14,bottom:46},
      tooltip:{trigger:'axis',confine:true,extraCssText:TIPWRAP,backgroundColor:'#fff',borderColor:C.line,borderWidth:1,padding:[10,12],textStyle:{color:C.ink,fontSize:12,fontFamily:SANS},
       axisPointer:{type:'line',lineStyle:{color:'#c9cdd4'}},formatter:tip},
      xAxis:{type:'time',min:x0,max:'dataMax',splitNumber:nar?3:5,name:'per 30-day capture',nameLocation:'middle',nameGap:28,nameTextStyle:{color:C.ax,fontFamily:MONO,fontSize:10.5},
@@ -1695,6 +1697,23 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
       axisLine:{lineStyle:{color:'#d8d2c6'}},axisTick:{show:false}},
      yAxis:{type:'value',min:0,max:100,interval:25,axisLabel:{fontSize:10.5,color:C.ax,fontFamily:MONO,formatter:'{value}%'},splitLine:{lineStyle:{color:C.grid}}},
      series:ser},true);
+    const last=nd-1, gr=nar?46:LAB_RIGHT, xl=ch.getWidth()-gr+7, line=15, yDiv=ch.convertToPixel({yAxisIndex:0},WT[last]), cand=[]; let cum=0;
+    d.models.forEach(function(m,j){
+     const v=V[j][last], c0=cum; cum+=v;
+     if(v<LAB_MIN) return;
+     const ya=ch.convertToPixel({yAxisIndex:0},c0), yb=ch.convertToPixel({yAxisIndex:0},cum), y=(ya+yb)/2;
+     if(isNaN(y)||Math.abs(ya-yb)<line||Math.abs(y-yDiv)<line) return;
+     cand.push({v:v,y:y,m:m});
+    });
+    cand.sort(function(a,b){return b.v-a.v;});
+    const labs=[], used=[];
+    cand.forEach(function(q){
+     if(labs.length>=LAB_MAX||used.some(function(u){return Math.abs(u-q.y)<line;})) return;
+     used.push(q.y);
+     labs.push({type:'text',silent:true,z:20,x:xl,y:q.y,style:{text:nar?'{p|'+Math.round(q.v)+'%}':'{n|'+modShort(q.m[0])+'} {p|'+Math.round(q.v)+'%}',textAlign:'left',textVerticalAlign:'middle',
+      rich:{n:{fontFamily:SANS,fontSize:11,fontWeight:400,fill:C.ink},p:{fontFamily:SANS,fontSize:nar?10.5:11,fontWeight:600,fill:C.ink}}}});
+    });
+    ch.setOption({graphic:labs});
    };
    ch.getZr().on('click',function(){pickSeg(seg);});
    return {ch:ch,draw:draw};
@@ -1789,7 +1808,7 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
     const d0=new Date(loc(date(R[0]))), x0=new Date(d0.getFullYear(),d0.getMonth(),1).getTime();
     const end=(lbl)=>({show:true,distance:6,formatter:q=>(q.value&&q.value[1]!=null)?((nar?'':lbl+' ')+Math.round(q.value[1])+'%'):'',color:C.ink,fontFamily:MONO,fontSize:nar?10.5:11,fontWeight:600});
     ch.setOption({
-     grid:nar?{left:40,right:44,top:14,bottom:28}:{left:44,right:84,top:14,bottom:28},
+     grid:nar?{left:40,right:46,top:14,bottom:28}:{left:44,right:LAB_RIGHT,top:14,bottom:28},
      tooltip:{trigger:'axis',confine:true,extraCssText:TIPWRAP,backgroundColor:'#fff',borderColor:C.line,borderWidth:1,padding:[10,12],textStyle:{color:C.ink,fontSize:12,fontFamily:SANS},
       axisPointer:{type:'line',lineStyle:{color:'#c9cdd4'}},formatter:tip},
      xAxis:{type:'time',min:x0,max:'dataMax',splitNumber:nar?3:5,axisLabel:{hideOverlap:true,fontSize:10.5,color:C.ax,fontFamily:MONO,
