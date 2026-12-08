@@ -1353,12 +1353,18 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
  #segshare .sgmkey span.k{display:inline-flex;align-items:center;white-space:nowrap}
  #segshare .sgmkey span.k i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
  #segshare .sgmkey span.g{display:inline-flex;flex-wrap:wrap;gap:3px 12px;align-items:center}
- #segshare .chart.tall{height:300px}
+ #segshare .sggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"fs es" "ctl ctl" "fm em";gap:6px 22px;margin-top:2px}
+ #segshare .sggrid .sgcol .chart{margin-top:auto}
+ #segshare .sggrid .ga{grid-area:fs}
+ #segshare .sggrid .gb{grid-area:es}
+ #segshare .sggrid .gc{grid-area:ctl;margin:8px 0 0}
+ #segshare .sggrid .gd{grid-area:fm}
+ #segshare .sggrid .ge{grid-area:em}
  #segshare td.bw{color:#1f63d6;font-weight:600}
  #segshare td.bc{color:#c8372d;font-weight:600}
  @media(max-width:560px){
-  #segshare .chart.tall{height:260px}
   #segshare .sgrow,#segshare .sgwho{grid-template-columns:minmax(0,1fr)}
+  #segshare .sggrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"fs" "ctl" "fm" "es" "em"}
   #segshare table.sgw td.e{display:none}
   #segshare table.sgw .sgml{flex:1}
   #segshare table.sgt td:first-child small{margin-left:8px;text-align:left}
@@ -1379,17 +1385,34 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
  <div class="sgctl"><b>View</b><span class="sgchips" id="sg_views"></span></div>
  <div id="sg_v_time">
   <div class="sgkey" id="sg_key"></div>
-  <div class="sgrow">
-   <div class="sgcol">
+  <div class="sggrid">
+   <div class="sgcol ga">
     <div class="sgsub" id="sg_sub1"></div>
     <div id="sg_c1" class="chart short"></div>
    </div>
-   <div class="sgcol">
+   <div class="sgctl gc sgm2"><b>Model shares by</b><span class="sgchips" id="sg_mmet"></span></div>
+   <div class="sgcol gd sgm2">
+    <div class="sgsub" id="sg_msub1"></div>
+    <div class="sgmkey" id="sg_mkey1"></div>
+    <div id="sg_m1" class="chart short"></div>
+   </div>
+   <div class="sgcol gb">
     <div class="sgsub" id="sg_sub2"></div>
     <div id="sg_c2" class="chart short"></div>
    </div>
+   <div class="sgcol ge sgm2">
+    <div class="sgsub" id="sg_msub2"></div>
+    <div class="sgmkey" id="sg_mkey2"></div>
+    <div id="sg_m2" class="chart short"></div>
+   </div>
   </div>
   <p class="note" id="sg_read"></p>
+  <div class="sgm2" id="sg_mblock">
+   <div class="sgctl"><b>Models in</b><span class="sgchips seg" id="sg_mseg"></span></div>
+   <p class="note" id="sg_mread"></p>
+   <div id="sg_mtbl"></div>
+   <p class="sgsrc" id="sg_mbasis"></p>
+  </div>
   <div id="sg_tbl"></div>
  </div>
  <div id="sg_v_who" style="display:none">
@@ -1405,23 +1428,6 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
   <p class="note" id="sg_sc_cav"></p>
   <div id="sg_sc_mod"></div>
   <p class="sgsrc" id="sg_sc_basis"></p>
- </div>
- <div id="sg_v_mod" style="display:none">
-  <div class="sgctl"><b>Segment</b><span class="sgchips seg" id="sg_mseg"></span></div>
-  <div class="sgmkey" id="sg_mkey"></div>
-  <div class="sgrow">
-   <div class="sgcol">
-    <div class="sgsub" id="sg_msub1"></div>
-    <div id="sg_m1" class="chart tall"></div>
-   </div>
-   <div class="sgcol">
-    <div class="sgsub" id="sg_msub2"></div>
-    <div id="sg_m2" class="chart tall"></div>
-   </div>
-  </div>
-  <p class="note" id="sg_mread"></p>
-  <div id="sg_mtbl"></div>
-  <p class="sgsrc" id="sg_mbasis"></p>
  </div>
  <details class="sgdet"><summary>Definitions</summary><p class="note" id="sg_def"></p></details>
  <p class="sgsrc" id="sg_src"></p>
@@ -1653,20 +1659,20 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
    });
    return out;
   };
-  let mSeg=FR, mDone=false, MA=null, MB=null;
+  let mSeg=FR, mMet='tok', mDone=false, MF=null, ME=null;
   const prevIdx=function(){
    const nd=MD.dates.length, tg=loc(MD.dates[nd-1])-28*DAY; let bi=-1,bd2=Infinity;
    for(let i=0;i<nd-1;i++){const dd=Math.abs(loc(MD.dates[i])-tg); if(dd<bd2){bd2=dd;bi=i;}}
    return bd2>7*DAY?-1:bi;
   };
-  const mkM=function(id,key,sub){
+  const mkM=function(id,seg){
    const ch=echarts.init(document.getElementById(id));
    const draw=function(){
-    const d=MD.segs[mSeg], SH=modShares(d), cols=modColors(d), V=SH[key], WT=SH['w'+key.charAt(0)], nd=MD.dates.length;
+    const key=mMet, d=MD.segs[seg], SH=modShares(d), cols=modColors(d), V=SH[key], WT=SH['w'+key.charAt(0)], nd=MD.dates.length;
     const nar=ch.getWidth()<420, x0=loc(MD.dates[0]);
     const tip=function(p){
      if(!p||!p.length) return '';
-     const i=p[0].dataIndex; let h=Dv('font-family:'+MONO+';font-size:11px;margin-bottom:6px','Month to '+dmy(MD.dates[i]));
+     const i=p[0].dataIndex; let h=Dv('font-family:'+MONO+';font-size:11px;margin-bottom:6px',seg+', month to '+dmy(MD.dates[i])+', share of '+(key==='tok'?'tokens':'list dollars'));
      for(let j=d.models.length-1;j>=0;j--){
       if(V[j][i]<0.05) continue;
       h+=Dv('display:flex;justify-content:space-between;gap:16px;line-height:1.4','<span><span style="display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:2px;background:'+cols[j]+'"></span>'+esc(d.models[j][0])+'</span><b style="font-family:'+MONO+'">'+p1(V[j][i])+'</b>');
@@ -1681,7 +1687,7 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
      lineStyle:{width:1.6,color:C.ink,type:'dashed'},itemStyle:{color:C.ink},tooltip:{show:false},emphasis:{disabled:true},
      endLabel:{show:true,distance:6,formatter:function(q){return (nar?'':'West ')+Math.round(q.value[1])+'%';},color:C.ink,fontFamily:MONO,fontSize:nar?10.5:11,fontWeight:600}});
     ch.setOption({
-     grid:nar?{left:40,right:40,top:10,bottom:46}:{left:44,right:62,top:10,bottom:46},
+     grid:nar?{left:40,right:44,top:14,bottom:46}:{left:44,right:84,top:14,bottom:46},
      tooltip:{trigger:'axis',confine:true,extraCssText:TIPWRAP,backgroundColor:'#fff',borderColor:C.line,borderWidth:1,padding:[10,12],textStyle:{color:C.ink,fontSize:12,fontFamily:SANS},
       axisPointer:{type:'line',lineStyle:{color:'#c9cdd4'}},formatter:tip},
      xAxis:{type:'time',min:x0,max:'dataMax',splitNumber:nar?3:5,name:'per 30-day capture',nameLocation:'middle',nameGap:28,nameTextStyle:{color:C.ax,fontFamily:MONO,fontSize:10.5},
@@ -1690,41 +1696,48 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
      yAxis:{type:'value',min:0,max:100,interval:25,axisLabel:{fontSize:10.5,color:C.ax,fontFamily:MONO,formatter:'{value}%'},splitLine:{lineStyle:{color:C.grid}}},
      series:ser},true);
    };
+   ch.getZr().on('click',function(){pickSeg(seg);});
    return {ch:ch,draw:draw};
   };
   const mText=function(){
-   const d=MD.segs[mSeg], SH=modShares(d), cols=modColors(d), nd=MD.dates.length, last=nd-1, pi=prevIdx();
-   setH('sg_mkey',['West','China'].map(function(b){
-    return '<span class="g"><b>'+b+'</b>'+d.models.map(function(m,j){return m[1]===b?'<span class="k"><i style="background:'+cols[j]+'"></i>'+esc(m[0])+'</span>':'';}).join('')+'</span>';}).join(''));
-   const s1=document.getElementById('sg_msub1'), s2=document.getElementById('sg_msub2');
-   [[s1,'Share of '+mSeg+' tokens'],[s2,'Share of '+mSeg+' list dollars']].forEach(function(x){
-    if(!x[0]) return; x[0].textContent=x[1]+' '; const sm=document.createElement('small'); sm.textContent='West at the bottom, China on top; month to '+dmy(MD.dates[last]); x[0].appendChild(sm);});
+   const nd=MD.dates.length, last=nd-1, pi=prevIdx();
+   [[FR,'sg_msub1','sg_mkey1'],[EC,'sg_msub2','sg_mkey2']].forEach(function(x){
+    const d=MD.segs[x[0]], cols=modColors(d);
+    setH(x[2],['West','China'].map(function(b){
+     return '<span class="g"><b>'+b+'</b>'+d.models.map(function(m,j){return m[1]===b?'<span class="k"><i style="background:'+cols[j]+'"></i>'+esc(m[0])+'</span>':'';}).join('')+'</span>';}).join(''));
+    const e=document.getElementById(x[1]); if(!e) return;
+    e.textContent=x[0]+' models '; const sm=document.createElement('small'); sm.textContent='share of '+(mMet==='tok'?'tokens':'list dollars')+'; West at the bottom, China on top'; e.appendChild(sm);
+   });
+   const d=MD.segs[mSeg], SH=modShares(d);
    const big=function(b){let bj=-1; d.models.forEach(function(m,j){if(m[1]===b&&!/^Other /.test(m[0])&&(bj<0||SH.tok[j][last]>SH.tok[bj][last]))bj=j;}); return bj;};
    const bw=big('West'), bc=big('China');
    const mline=function(b,j){return j<0?'No named '+b+' model in the segment.':'Largest '+b+' model: '+esc(d.models[j][0])+', '+p1(SH.tok[j][last])+' of tokens and '+p1(SH.usd[j][last])+' of list dollars.';};
-   let r='<b>'+mSeg+'.</b> West holds '+p1(SH.wt[last])+' of tokens and '+p1(SH.wu[last])+' of list dollars in the month to '+dmy(MD.dates[last])+'. '+mline('West',bw)+' '+mline('China',bc);
+   let r='<b>'+mSeg+' models.</b> West holds '+p1(SH.wt[last])+' of tokens and '+p1(SH.wu[last])+' of list dollars in the month to '+dmy(MD.dates[last])+'. '+mline('West',bw)+' '+mline('China',bc);
    if(pi>=0) r+=' Four weeks earlier West held '+p1(SH.wt[pi])+' of tokens and '+p1(SH.wu[pi])+' of list dollars.';
-   setH('sg_mread','<span class="sgl"><b>Read.</b> '+r+'</span>');
-   let t='<table class="sgt"><thead><tr><th>Model, month to '+dmy(MD.dates[last])+'</th><th>Bloc</th><th>Share of tokens</th><th>Share of list $</th></tr></thead><tbody>';
+   setH('sg_mread','<span class="sgl">'+r+'</span>');
+   let t='<table class="sgt"><thead><tr><th>'+mSeg+' model, month to '+dmy(MD.dates[last])+'</th><th>Bloc</th><th>Share of tokens</th><th>Share of list $</th></tr></thead><tbody>';
    d.models.forEach(function(m,j){
     t+='<tr><td>'+esc(m[0])+(m[2]?'<small>'+esc(m[2])+'</small>':'')+'</td><td data-l="Bloc" class="'+(m[1]==='West'?'bw':'bc')+'">'+m[1]+'</td><td data-l="Tokens">'+p1(SH.tok[j][last])+'</td><td data-l="List $">'+p1(SH.usd[j][last])+'</td></tr>';});
    setH('sg_mtbl',t+'</tbody></table>');
-   set('sg_mbasis','Month to '+dmy(MD.dates[last])+'. Dollars at the charged price in each 30-day capture, as in the table above. In each bloc the '+MD.meta.max_models+' largest models by tokens in the newest capture are named (a model in the bloc\'s top '+MD.meta.max_models+' by list dollars takes the last place when tokens alone would leave it out); every other model is in Other West or Other China. Priced rows, free variants dropped; listings of one model under different dates are summed. '
+   set('sg_mbasis','Model charts and table: month to '+dmy(MD.dates[last])+'. Dollars at the charged price in each 30-day capture, as in the table above. In each bloc the '+MD.meta.max_models+' largest models by tokens in the newest capture are named (a model in the bloc\'s top '+MD.meta.max_models+' by list dollars takes the last place when tokens alone would leave it out); every other model is in Other West or Other China. Priced rows, free variants dropped; listings of one model under different dates are summed. '
     +((M.skip||[]).length?'The capture ending '+(M.skip||[]).map(dmy).join(', ')+' is left out because it was half priced. ':'')+'Our arithmetic.');
   };
+  const syncChips=function(){
+   [['sg_mmet',mMet],['sg_mseg',mSeg]].forEach(function(x){const c=document.getElementById(x[0]); if(c) Array.prototype.forEach.call(c.children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===x[1]);b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');});});
+  };
+  const pickSeg=function(sg){mSeg=sg; syncChips(); mText();};
   const buildModels=function(){
    if(!MD) return;
    if(!mDone){
-    mDone=true; MA=mkM('sg_m1','tok'); MB=mkM('sg_m2','usd');
-    const mc=document.getElementById('sg_mseg');
-    if(mc) S.segs.forEach(function(sg){const b=document.createElement('button'); b.type='button'; b.setAttribute('data-s',sg); b.textContent=sg;
-     b.addEventListener('click',function(){mSeg=sg; buildModels();}); mc.appendChild(b);});
+    mDone=true; MF=mkM('sg_m1',FR); ME=mkM('sg_m2',EC);
+    const chip=function(id,list,onclick){const c=document.getElementById(id); if(!c) return;
+     list.forEach(function(x){const b=document.createElement('button'); b.type='button'; b.setAttribute('data-k',x[0]); b.textContent=x[1]; b.addEventListener('click',function(){onclick(x[0]);}); c.appendChild(b);});};
+    chip('sg_mmet',[['tok','Tokens'],['usd','List dollars']],function(k){mMet=k; buildModels();});
+    chip('sg_mseg',[[FR,FR],[EC,EC]],function(k){pickSeg(k);});
    }
-   const mc2=document.getElementById('sg_mseg');
-   if(mc2) Array.prototype.forEach.call(mc2.children,function(b){b.classList.toggle('on',b.getAttribute('data-s')===mSeg);b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');});
-   mText(); MA.ch.resize(); MB.ch.resize(); MA.draw(); MB.draw();
+   syncChips(); mText(); MF.ch.resize(); ME.ch.resize(); MF.draw(); ME.draw();
   };
-  const SUB_MOD=MD?'Each model\'s share of the segment\'s tokens and of its list dollars, per 30-day capture on this venue. West in blues and greens, China in reds and oranges. Our arithmetic.':'';
+  if(!MD) Array.prototype.forEach.call(document.querySelectorAll('#segshare .sgm2'),function(e){e.style.display='none';});
 
   (function(){
    const w3=function(){let a=0,b=0; S.segs.forEach(function(sg){const al=g(latest,sg+'_all'), wt=g(latest,sg+'_W_tok'); if(al!=null&&wt!=null){a+=al*wt/100; b+=al;}}); return b?100*a/b:null;}();
@@ -1753,7 +1766,7 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
    +(WHO_AA?' <b>Role, not score.</b> '+WHO_AA+'. A model\'s segment is its role in the lineup; the Index score does not move it.':''));
   if(SC) DF.push('<b>By score.</b> The third view files each Chinese model by its Intelligence Index score instead of its lineup role, against tier levels set by the Western labs\' best models, and re-reads the West share on that basis. It changes no segment above. A Western lab\'s best model in a role needs at least '+SC.meta.min_score_tok_pct+'% of the capture\'s tokens to anchor it, and a tier needs at least '+SC.meta.min_labs+' labs. Anchors on this Index: '
    +S.segs.map(function(sg){return sg+' '+SC.anchors[sg].map(function(a){return esc(a[1])+' '+f1(a[2]);}).join(', ');}).join('; ')+'. The view shows no shares when a tier lacks anchors, the levels are out of order, or more than '+SC.meta.unplaced_max_pct+'% of Chinese tokens have no score. A score is for the variant the benchmarks feed carries, usually the highest reasoning setting. Bands move with each snapshot and are never compared across a major re-score.');
-  if(MD) DF.push('<b>Models in each segment.</b> The fourth view splits each segment into its models, from the same rules, priced rows and capture dates as the shares, so the bloc totals tie to the first view (the data check holds the difference under 1 point). Dollars are tokens times the charged price in each 30-day capture. In each bloc the '+MD.meta.max_models+' largest models by tokens in the newest capture are named, and a model in the bloc\'s top '+MD.meta.max_models+' by list dollars takes the last place when tokens alone would leave it out; West is first and China on top; the rest are Other West and Other China. Captures are 30-day windows taken about weekly, so neighbouring points overlap.');
+  if(MD) DF.push('<b>Model charts.</b> The second row of the first view splits the Frontier and Economy segments into their models, from the same rules, priced rows and capture dates as the shares, so the bloc totals tie to the first row (the data check holds the difference under 1 point). Dollars are tokens times the charged price in each 30-day capture. In each bloc the '+MD.meta.max_models+' largest models by tokens in the newest capture are named, and a model in the bloc\'s top '+MD.meta.max_models+' by list dollars takes the last place when tokens alone would leave it out; West is first and China on top; the rest are Other West and Other China. Captures are 30-day windows taken about weekly, so neighbouring points overlap. ' +MID+' stays in the second view.');
   DF.push('<b>Basis.</b> '+esc(S.set||'')+'. This venue is a small slice of global tokens, so the shares are a momentum signal and a floor for the West.');
   setH('sg_def',DF.map((t,i)=>'<span style="display:block'+(i?';margin-top:8px':'')+'">'+t+'</span>').join(''));
 
@@ -1794,19 +1807,19 @@ __chartsReady(function(){        // echarts is inlined at the END of <body>
    return {ch:ch,draw:draw};
   };
   const A=mk('sg_c1',FR), B=mk('sg_c2',EC);
-  window.addEventListener('resize',function(){A.ch.resize();B.ch.resize();A.draw();B.draw();if(mDone&&vm&&vm.style.display!=='none'){MA.ch.resize();MB.ch.resize();MA.draw();MB.draw();}});
-  const VIEWS=[['time','Share over time'],['who','Who is in each segment'],['models','Models in each segment'],['score','By score']].filter(function(x){return x[0]==='time'||(x[0]==='who'&&WH)||(x[0]==='models'&&MD)||(x[0]==='score'&&SC);});
-  const vt=document.getElementById('sg_v_time'), vw=document.getElementById('sg_v_who'), vs=document.getElementById('sg_v_score'), vm=document.getElementById('sg_v_mod'), vc=document.getElementById('sg_views');
-  const SUBS={time:SUB_TIME,who:SUB_WHO,models:SUB_MOD,score:SUB_SCORE}, PANES={time:vt,who:vw,models:vm,score:vs};
+  buildModels();
+  window.addEventListener('resize',function(){A.ch.resize();B.ch.resize();A.draw();B.draw();if(mDone&&vt&&vt.style.display!=='none'){MF.ch.resize();ME.ch.resize();MF.draw();ME.draw();}});
+  const VIEWS=[['time','Share over time'],['who','Who is in each segment'],['score','By score']].filter(function(x){return x[0]==='time'||(x[0]==='who'&&WH)||(x[0]==='score'&&SC);});
+  const vt=document.getElementById('sg_v_time'), vw=document.getElementById('sg_v_who'), vs=document.getElementById('sg_v_score'), vc=document.getElementById('sg_views');
+  const SUBS={time:SUB_TIME,who:SUB_WHO,score:SUB_SCORE}, PANES={time:vt,who:vw,score:vs};
   const setView=function(v){
-   if(!PANES[v]||(v==='who'&&!WH)||(v==='models'&&!MD)||(v==='score'&&!SC)) v='time';
+   if(!PANES[v]||(v==='who'&&!WH)||(v==='score'&&!SC)) v='time';
    if(v==='who') buildWho();
    if(v==='score') buildScore();
    Object.keys(PANES).forEach(function(k){if(PANES[k]) PANES[k].style.display=(k===v)?'':'none';});
    set('sg_sub',SUBS[v]);
    if(vc) Array.prototype.forEach.call(vc.children,function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);b.setAttribute('aria-pressed',b.classList.contains('on')?'true':'false');});
-   if(v==='time'){A.ch.resize();B.ch.resize();A.draw();B.draw();}
-   if(v==='models') buildModels();
+   if(v==='time'){A.ch.resize();B.ch.resize();A.draw();B.draw();if(mDone){MF.ch.resize();ME.ch.resize();MF.draw();ME.draw();}}
   };
   if(vc){
    if(VIEWS.length<2){const c=vc.parentNode; if(c) c.style.display='none';}
